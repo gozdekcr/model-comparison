@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade calculator · midterm & final</title>
+  <style>
+    /* ----- CSS Reset & Custom Properties ----- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text-primary: #0b1e33;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --success: #0f7b3e;
+      --success-bg: #e6f7ed;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --neutral-badge-bg: #e9eef3;
+      --neutral-badge-text: #1e293b;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.03);
+      --radius-card: 20px;
+      --radius-sm: 12px;
+      --radius-pill: 999px;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #1e293b;
+        --surface-alt: #0f172a;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border: #334155;
+        --border-light: #1e293b;
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: #1e3a5f;
+        --success: #34d399;
+        --success-bg: #0b2e1f;
+        --warning: #fbbf24;
+        --warning-bg: #3b2f0a;
+        --danger: #f87171;
+        --danger-bg: #3b1212;
+        --neutral-badge-bg: #334155;
+        --neutral-badge-text: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 0 rgb(0 0 0 / 0.2);
+        --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      }
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* ----- Card Container ----- */
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-md);
+      padding: 1.75rem 1.5rem;
+      border: 1px solid var(--border-light);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    /* ----- Form Layout ----- */
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.125rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+    }
+
+    .field-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .field-row .field-group {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    input[type="number"] {
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      padding: 0.625rem 0.75rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--text-primary);
+      width: 100%;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    input[type="number"]:user-invalid {
+      border-color: var(--danger);
+    }
+
+    input[type="number"]:user-invalid:focus {
+      box-shadow: 0 0 0 3px var(--danger-bg);
+    }
+
+    /* ----- Preset Buttons ----- */
+    .preset-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn--active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn--active:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn--small {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.625rem;
+    }
+
+    .btn--ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      padding: 0.25rem 0.5rem;
+    }
+
+    .btn--ghost:hover {
+      background: var(--accent-soft);
+      border-color: transparent;
+    }
+
+    /* ----- Inline Messages / Errors ----- */
+    .inline-msg {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      margin-top: 0.125rem;
+      word-break: break-word;
+    }
+
+    .inline-msg--error {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .inline-msg--warning {
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    .inline-msg--info {
+      color: var(--text-muted);
+      background: var(--surface-alt);
+    }
+
+    /* ----- Formula Breakdown ----- */
+    .formula-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.875rem;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+      margin-top: 0.25rem;
+      line-height: 1.6;
+      min-height: 2.5rem;
+    }
+
+    .formula-line {
+      display: block;
+    }
+
+    .formula-highlight {
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* ----- Target Helper Box ----- */
+    .target-box {
+      background: var(--accent-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.875rem;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      border: 1px solid var(--accent);
+      margin-top: 0.25rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .target-box strong {
+      font-weight: 700;
+    }
+
+    .target-box--success {
+      background: var(--success-bg);
+      border-color: var(--success);
+    }
+
+    .target-box--danger {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .target-box--warning {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+    }
+
+    /* ----- Result Card ----- */
+    .result-card {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.125rem;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border-light);
+      transition: background-color 0.2s ease;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .result-value {
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .result-value--placeholder {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .result-denom {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 0.125rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: var(--neutral-badge-bg);
+      color: var(--neutral-badge-text);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .badge--pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .badge--fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .badge--neutral {
+      background: var(--neutral-badge-bg);
+      color: var(--neutral-badge-text);
+    }
+
+    /* ----- Progress Bar ----- */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 0.75rem;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+
+    .progress-fill--pass {
+      background: var(--success);
+    }
+
+    .progress-fill--fail {
+      background: var(--danger);
+    }
+
+    /* ----- Helper Text ----- */
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.125rem;
+    }
+
+    /* ----- Row: Target + Reset ----- */
+    .target-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .target-row .field-group {
+      flex: 1 1 140px;
+    }
+
+    .target-row .btn {
+      flex: 0 0 auto;
+      margin-bottom: 0.0625rem;
+    }
+
+    /* ----- Responsive ----- */
+    @media (max-width: 400px) {
+      .card {
+        padding: 1.25rem 1rem;
+      }
+
+      .field-row {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .target-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .target-row .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .result-value {
+        font-size: 1.625rem;
+      }
+    }
+
+    /* ----- Focus visible for all interactive ----- */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    input[type="number"]:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ----- Hidden utility ----- */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <h1>Grade calculator</h1>
+    <p class="subtitle">Midterm &amp; final weighted total</p>
+
+    <div class="form-grid">
+
+      <!-- Weight presets -->
+      <div class="field-group">
+        <label id="preset-label">Weight presets</label>
+        <div class="preset-group" role="group" aria-labelledby="preset-label">
+          <button type="button" class="btn" data-preset="30-70">30 / 70</button>
+          <button type="button" class="btn btn--active" data-preset="40-60">40 / 60</button>
+          <button type="button" class="btn" data-preset="50-50">50 / 50</button>
+        </div>
+      </div>
+
+      <!-- Midterm row -->
+      <div class="field-row">
+        <div class="field-group">
+          <label for="midterm-weight">Midterm weight (%)</label>
+          <input type="number" id="midterm-weight" step="any" inputmode="decimal"
+                 min="0" max="100" placeholder="40" value="40"
+                 aria-describedby="midterm-weight-msg">
+          <div id="midterm-weight-msg" class="inline-msg" role="status"></div>
+        </div>
+        <div class="field-group">
+          <label for="midterm-score">Midterm score (0–100)</label>
+          <input type="number" id="midterm-score" step="any" inputmode="decimal"
+                 min="0" max="100" placeholder="—"
+                 aria-describedby="midterm-score-msg">
+          <div id="midterm-score-msg" class="inline-msg" role="status"></div>
+        </div>
+      </div>
+
+      <!-- Final row -->
+      <div class="field-row">
+        <div class="field-group">
+          <label for="final-weight">Final weight (%)</label>
+          <input type="number" id="final-weight" step="any" inputmode="decimal"
+                 min="0" max="100" placeholder="60" value="60"
+                 aria-describedby="final-weight-msg weight-sum-msg">
+          <div id="final-weight-msg" class="inline-msg" role="status"></div>
+        </div>
+        <div class="field-group">
+          <label for="final-score">Final score (0–100)</label>
+          <input type="number" id="final-score" step="any" inputmode="decimal"
+                 min="0" max="100" placeholder="—"
+                 aria-describedby="final-score-msg">
+          <div id="final-score-msg" class="inline-msg" role="status"></div>
+        </div>
+      </div>
+
+      <!-- Weight sum warning -->
+      <div id="weight-sum-msg" class="inline-msg" role="status" aria-live="polite"></div>
+
+      <!-- Target & Reset row -->
+      <div class="target-row">
+        <div class="field-group">
+          <label for="target-score">Target / passing total</label>
+          <input type="number" id="target-score" step="any" inputmode="decimal"
+                 min="0" max="100" placeholder="60" value="60">
+        </div>
+        <button type="button" class="btn" id="reset-btn">Reset</button>
+      </div>
+
+      <!-- Formula breakdown -->
+      <div class="field-group">
+        <label>Calculation breakdown</label>
+        <div id="formula-box" class="formula-box" aria-live="polite" aria-atomic="true">
+          <span class="formula-line" style="color: var(--text-muted);">Enter scores to see the formula.</span>
+        </div>
+      </div>
+
+      <!-- Target helper -->
+      <div class="field-group">
+        <label>Target final score helper</label>
+        <div id="target-box" class="target-box" aria-live="polite" aria-atomic="true">
+          <span style="color: var(--text-muted);">Fill in midterm weight, midterm score, final weight, and target to see what you need on the final.</span>
+        </div>
+      </div>
+
+      <!-- Result card -->
+      <div class="result-card" aria-live="polite" aria-atomic="true">
+        <div class="result-header">
+          <span class="result-label">Course total</span>
+          <span id="badge" class="badge badge--neutral">—</span>
+        </div>
+        <div id="result-value" class="result-value result-value--placeholder">Not yet calculated</div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Course total progress">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         DOM REFERENCES
+         ============================================================ */
+      const midtermWeightEl = document.getElementById('midterm-weight');
+      const midtermScoreEl  = document.getElementById('midterm-score');
+      const finalWeightEl   = document.getElementById('final-weight');
+      const finalScoreEl    = document.getElementById('final-score');
+      const targetScoreEl   = document.getElementById('target-score');
+
+      const midtermWeightMsg = document.getElementById('midterm-weight-msg');
+      const midtermScoreMsg  = document.getElementById('midterm-score-msg');
+      const finalWeightMsg   = document.getElementById('final-weight-msg');
+      const finalScoreMsg    = document.getElementById('final-score-msg');
+      const weightSumMsg     = document.getElementById('weight-sum-msg');
+
+      const formulaBox   = document.getElementById('formula-box');
+      const targetBox    = document.getElementById('target-box');
+      const resultValue  = document.getElementById('result-value');
+      const badgeEl      = document.getElementById('badge');
+      const progressFill = document.getElementById('progress-fill');
+      const progressTrack = progressFill.parentElement;
+
+      const presetButtons = document.querySelectorAll('[data-preset]');
+      const resetBtn = document.getElementById('reset-btn');
+
+      /* ============================================================
+         PURE CALCULATION HELPERS
+         ============================================================ */
+
+      /**
+       * Parse an input's value. Returns null for empty / invalid.
+       * Trims whitespace; treats '' as null.
+       */
+      function parseInputValue(raw) {
+        if (raw === null || raw === undefined) return null;
+        const trimmed = String(raw).trim();
+        if (trimmed === '') return null;
+        const num = Number(trimmed);
+        if (!Number.isFinite(num)) return null;
+        return num;
+      }
+
+      /**
+       * Format a number to at most 2 decimal places, no trailing zeros.
+       * Returns a string like "30", "30.5", "30.25".
+       */
+      function formatNumber(n) {
+        if (!Number.isFinite(n)) return '—';
+        // Round to 2 decimals, then strip trailing zeros
+        const rounded = Math.round(n * 100) / 100;
+        return String(rounded);
+      }
+
+      /**
+       * Compute weighted total from valid midterm/final parts.
+       * Returns { total, midtermPoints, finalPoints } or null if not computable.
+       */
+      function computeTotal(mw, ms, fw, fs) {
+        // Need all four values and weights non-negative
+        if (mw === null || ms === null || fw === null || fs === null) return null;
+        const midtermPoints = (ms * mw) / 100;
+        const finalPoints = (fs * fw) / 100;
+        const total = midtermPoints + finalPoints;
+        return { total, midtermPoints, finalPoints };
+      }
+
+      /**
+       * Compute required final score to reach target.
+       * Returns:
+       *  { status: 'ok', required: number, midtermPoints: number }
+       *  { status: 'unreachable', required: number, midtermPoints: number }
+       *  { status: 'secured', midtermPoints: number }
+       *  { status: 'no-divisor' }
+       *  { status: 'incomplete' }
+       */
+      function computeRequiredFinal(mw, ms, fw, target) {
+        if (mw === null || ms === null || fw === null || target === null) {
+          return { status: 'incomplete' };
+        }
+        if (fw === 0) {
+          return { status: 'no-divisor' };
+        }
+        const midtermPoints = (ms * mw) / 100;
+        const neededFromFinal = target - midtermPoints;
+        const required = neededFromFinal / (fw / 100);
+
+        if (required > 100) {
+          return { status: 'unreachable', required, midtermPoints };
+        }
+        if (required <= 0) {
+          return { status: 'secured', midtermPoints };
+        }
+        return { status: 'ok', required, midtermPoints };
+      }
+
+      /* ============================================================
+         VALIDATION & MESSAGES
+         ============================================================ */
+
+      function validateRange(value, min, max, label) {
+        if (value === null) return ''; // empty is neutral
+        if (value < min || value > max) {
+          return `${label} must be between ${min} and ${max}.`;
+        }
+        return '';
+      }
+
+      function setMessage(el, text, type) {
+        el.textContent = text || '';
+        el.className = 'inline-msg';
+        if (text && type) {
+          el.classList.add('inline-msg--' + type);
+        }
+      }
+
+      /* ============================================================
+         RENDERING
+         ============================================================ */
+
+      function renderWeightSum(mw, fw) {
+        if (mw === null || fw === null) {
+          weightSumMsg.textContent = '';
+          weightSumMsg.className = 'inline-msg';
+          return;
+        }
+        const sum = mw + fw;
+        if (Math.abs(sum - 100) < 1e-9) {
+          weightSumMsg.textContent = '';
+          weightSumMsg.className = 'inline-msg';
+          return;
+        }
+        weightSumMsg.className = 'inline-msg inline-msg--warning';
+        weightSumMsg.textContent = '';
+
+        const span = document.createElement('span');
+        span.textContent = `Weights sum to ${formatNumber(sum)}% (should be 100%). `;
+        weightSumMsg.appendChild(span);
+
+        // Balance button if midterm weight is between 0 and 100
+        if (mw !== null && mw >= 0 && mw <= 100 && fw !== null) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn btn--small btn--ghost';
+          btn.textContent = 'Balance to 100%';
+          btn.addEventListener('click', function () {
+            const newFinal = 100 - mw;
+            finalWeightEl.value = String(newFinal);
+            // Trigger recalculation
+            finalWeightEl.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+          weightSumMsg.appendChild(btn);
+        }
+      }
+
+      function renderFormula(mw, ms, fw, fs, calc) {
+        formulaBox.textContent = '';
+
+        const hasMidterm = mw !== null && ms !== null && Number.isFinite(mw) && Number.isFinite(ms);
+        const hasFinal   = fw !== null && fs !== null && Number.isFinite(fw) && Number.isFinite(fs);
+
+        if (!hasMidterm && !hasFinal) {
+          const span = document.createElement('span');
+          span.style.color = 'var(--text-muted)';
+          span.textContent = 'Enter scores to see the formula.';
+          formulaBox.appendChild(span);
+          return;
+        }
+
+        function addLine(text, highlight) {
+          const line = document.createElement('span');
+          line.className = 'formula-line';
+          if (highlight) line.classList.add('formula-highlight');
+          line.textContent = text;
+          formulaBox.appendChild(line);
+        }
+
+        if (hasMidterm) {
+          const pts = (ms * mw) / 100;
+          addLine(`${formatNumber(ms)} × ${formatNumber(mw / 100)} = ${formatNumber(pts)}`);
+        } else {
+          addLine('Midterm: waiting for both weight and score…', false);
+        }
+
+        if (hasFinal) {
+          const pts = (fs * fw) / 100;
+          addLine(`${formatNumber(fs)} × ${formatNumber(fw / 100)} = ${formatNumber(pts)}`);
+        } else {
+          addLine('Final: waiting for both weight and score…', false);
+        }
+
+        if (calc) {
+          addLine(`Total = ${formatNumber(calc.total)} / 100`, true);
+        }
+      }
+
+      function renderTargetHelper(mw, ms, fw, target) {
+        targetBox.textContent = '';
+        targetBox.className = 'target-box';
+
+        const res = computeRequiredFinal(mw, ms, fw, target);
+
+        if (res.status === 'incomplete') {
+          const span = document.createElement('span');
+          span.style.color = 'var(--text-muted)';
+          span.textContent = 'Fill in midterm weight, midterm score, final weight, and target to see what you need on the final.';
+          targetBox.appendChild(span);
+          return;
+        }
+
+        if (res.status === 'no-divisor') {
+          targetBox.classList.add('target-box--warning');
+          targetBox.textContent = 'Final weight is 0%, so the final cannot change your total. The target is determined entirely by the midterm.';
+          return;
+        }
+
+        // Show midterm points earned
+        const midtermPts = res.midtermPoints;
+
+        if (res.status === 'secured') {
+          targetBox.classList.add('target-box--success');
+          targetBox.textContent = `Target already secured — midterm alone gives ${formatNumber(midtermPts)} points (target: ${formatNumber(target)}). Any final score works.`;
+          return;
+        }
+
+        if (res.status === 'unreachable') {
+          targetBox.classList.add('target-box--danger');
+          const strong = document.createElement('strong');
+          strong.textContent = 'Unreachable. ';
+          targetBox.appendChild(strong);
+          const txt = document.createTextNode(
+            `You would need ${formatNumber(res.required)} on the final to reach ${formatNumber(target)}, but the maximum is 100. Midterm currently contributes ${formatNumber(midtermPts)} points.`
+          );
+          targetBox.appendChild(txt);
+          return;
+        }
+
+        // status === 'ok'
+        targetBox.textContent = `You need ${formatNumber(res.required)} on the final to reach ${formatNumber(target)}. Midterm contributes ${formatNumber(midtermPts)} points.`;
+      }
+
+      function renderResult(mw, ms, fw, fs, target) {
+        const calc = computeTotal(mw, ms, fw, fs);
+
+        // Determine if we have enough valid data to show a total
+        if (!calc) {
+          resultValue.textContent = 'Not yet calculated';
+          resultValue.className = 'result-value result-value--placeholder';
+          badgeEl.textContent = '—';
+          badgeEl.className = 'badge badge--neutral';
+          progressFill.style.width = '0%';
+          progressFill.className = 'progress-fill';
+          progressTrack.setAttribute('aria-valuenow', '0');
+          return;
+        }
+
+        const total = calc.total;
+        const formattedTotal = formatNumber(total);
+
+        // Result value
+        resultValue.className = 'result-value';
+        resultValue.textContent = formattedTotal;
+
+        // Append denominator as a child span if not already present
+        const denomSpan = document.createElement('span');
+        denomSpan.className = 'result-denom';
+        denomSpan.textContent = ' / 100';
+        resultValue.appendChild(denomSpan);
+
+        // Badge based on target
+        const t = target !== null && Number.isFinite(target) ? target : 60;
+        let badgeText = '—';
+        let badgeClass = 'badge badge--neutral';
+        if (total >= t) {
+          badgeText = 'Pass';
+          badgeClass = 'badge badge--pass';
+        } else {
+          badgeText = 'Fail';
+          badgeClass = 'badge badge--fail';
+        }
+        badgeEl.textContent = badgeText;
+        badgeEl.className = badgeClass;
+
+        // Progress bar
+        const clamped = Math.max(0, Math.min(100, total));
+        progressFill.style.width = clamped + '%';
+        progressFill.className = 'progress-fill';
+        if (total >= t) {
+          progressFill.classList.add('progress-fill--pass');
+        } else {
+          progressFill.classList.add('progress-fill--fail');
+        }
+        progressTrack.setAttribute('aria-valuenow', String(Math.round(clamped)));
+      }
+
+      /* ============================================================
+         MAIN UPDATE LOOP
+         ============================================================ */
+
+      function updateAll() {
+        // Parse raw values
+        const mw = parseInputValue(midtermWeightEl.value);
+        const ms = parseInputValue(midtermScoreEl.value);
+        const fw = parseInputValue(finalWeightEl.value);
+        const fs = parseInputValue(finalScoreEl.value);
+        const target = parseInputValue(targetScoreEl.value);
+
+        // Validation messages
+        setMessage(midtermWeightMsg, validateRange(mw, 0, 100, 'Midterm weight'), 'error');
+        setMessage(midtermScoreMsg, validateRange(ms, 0, 100, 'Midterm score'), 'error');
+        setMessage(finalWeightMsg, validateRange(fw, 0, 100, 'Final weight'), 'error');
+        setMessage(finalScoreMsg, validateRange(fs, 0, 100, 'Final score'), 'error');
+
+        // If a value is out of range, treat it as null for calculations (but keep user input)
+        const mwValid = mw !== null && mw >= 0 && mw <= 100 ? mw : null;
+        const msValid = ms !== null && ms >= 0 && ms <= 100 ? ms : null;
+        const fwValid = fw !== null && fw >= 0 && fw <= 100 ? fw : null;
+        const fsValid = fs !== null && fs >= 0 && fs <= 100 ? fs : null;
+        const targetValid = target !== null ? target : null;
+
+        // Weight sum check (use valid weights, but show sum even if one is null? Only when both present)
+        if (mwValid !== null || fwValid !== null) {
+          // Show sum only when both are present and valid; otherwise clear
+          if (mwValid !== null && fwValid !== null) {
+            renderWeightSum(mwValid, fwValid);
+          } else {
+            weightSumMsg.textContent = '';
+            weightSumMsg.className = 'inline-msg';
+          }
+        } else {
+          weightSumMsg.textContent = '';
+          weightSumMsg.className = 'inline-msg';
+        }
+
+        // Formula breakdown
+        const calc = computeTotal(mwValid, msValid, fwValid, fsValid);
+        renderFormula(mwValid, msValid, fwValid, fsValid, calc);
+
+        // Target helper (needs mw, ms, fw, target)
+        renderTargetHelper(mwValid, msValid, fwValid, targetValid);
+
+        // Result card
+        renderResult(mwValid, msValid, fwValid, fsValid, targetValid);
+
+        // Update preset button active state
+        updatePresetActive(mwValid, fwValid);
+      }
+
+      function updatePresetActive(mw, fw) {
+        presetButtons.forEach(function (btn) {
+          btn.classList.remove('btn--active');
+        });
+        if (mw === null || fw === null) return;
+        const sum = mw + fw;
+        if (Math.abs(sum - 100) > 1e-9) return;
+
+        const presetMap = {
+          '30-70': [30, 70],
+          '40-60': [40, 60],
+          '50-50': [50, 50]
+        };
+        for (const key in presetMap) {
+          const [pw, pf] = presetMap[key];
+          if (Math.abs(mw - pw) < 1e-9 &&

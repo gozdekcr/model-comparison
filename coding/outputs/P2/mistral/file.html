@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Course Grade Calculator</title>
+<style>
+  :focus-visible {
+    outline: 3px solid #1F3A5F;
+    outline-offset: 2px;
+  }
+  body {
+    margin: 0;
+    background: #F6F7F9;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, sans-serif;
+    color: #1F3A5F;
+    line-height: 1.4;
+    padding: 1rem;
+  }
+  main {
+    max-width: 560px;
+    margin: 2rem auto;
+    background: #FFFFFF;
+    border: 1px solid #E2E6EC;
+    box-shadow: 0 1px 4px rgb(31 58 95 / 0.12);
+    border-radius: 6px;
+    padding: 1.5rem 2rem 2rem;
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #1F3A5F;
+  }
+  header p {
+    margin: 0.25rem 0 1.5rem;
+    font-weight: 500;
+    color: #4a5e7f;
+    font-size: 1rem;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .exam-row {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+  .exam-row > div {
+    flex: 1 1 45%;
+  }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: #1F3A5F;
+  }
+  input[type="number"] {
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    transition: border-color 0.18s ease-in-out;
+  }
+  input[type="number"]:focus {
+    border-color: #1F3A5F;
+    outline-offset: 2px;
+  }
+
+  .hint {
+    font-size: 0.875rem;
+    color: #4a5e7f;
+    margin-top: 0.1rem;
+  }
+  .validation-msg {
+    color: #a04545;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-top: -1rem;
+    margin-bottom: 1rem;
+    min-height: 1.25rem;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+  button {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    border: none;
+    transition: background-color 0.25s ease;
+    font-family: inherit;
+  }
+  button:focus-visible {
+    outline-offset: 2px;
+  }
+  button[type="submit"] {
+    background-color: #1F3A5F;
+    color: white;
+  }
+  button[type="submit"]:hover {
+    background-color: #163053;
+  }
+  button[type="reset"] {
+    background-color: #e0e4eb;
+    color: #1F3A5F;
+  }
+  button[type="reset"]:hover {
+    background-color: #c9cfe3;
+  }
+
+  #result {
+    margin-top: 2rem;
+    background: #fefefe;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    box-shadow: inset 0 0 5px #dde3ea;
+    border: 1px solid #e2e6ec;
+  }
+  #result[hidden] {
+    display: none;
+  }
+  #result h2 {
+    margin: 0 0 0.5rem;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #1F3A5F;
+  }
+
+  .grade-badge {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 1.25rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 12px;
+    margin-right: 1rem;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    border: 1.5px solid transparent;
+  }
+  .pass {
+    color: #506b4f;
+    background-color: #d8e4ce;
+    border-color: #9bbf7a;
+  }
+  .cond-pass {
+    color: #7a5c13;
+    background-color: #faefc3;
+    border-color: #d1b542;
+  }
+  .fail {
+    color: #833031;
+    background-color: #f7dada;
+    border-color: #c77474;
+  }
+
+  .status {
+    font-weight: 700;
+    font-size: 1rem;
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  .notice {
+    margin: 0.75rem 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #833031;
+  }
+  .point-breakdown {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+    color: #1F3A5F;
+    white-space: nowrap;
+  }
+
+  details {
+    margin-top: 2rem;
+    background: #f9fafc;
+    border: 1px solid #d7e1eb;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: #445566;
+  }
+  summary {
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 0.6rem;
+  }
+  th, td {
+    padding: 0.4rem 0.6rem;
+    text-align: center;
+    border-bottom: 1px solid #d7dfe8;
+    font-variant-numeric: tabular-nums;
+  }
+  th {
+    font-weight: 700;
+    background-color: #e5ecf6;
+    color: #1F3A5F;
+  }
+
+  /* Responsive stack for inputs on narrow screens */
+  @media (max-width: 420px) {
+    .exam-row > div {
+      flex-basis: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Course Grade Calculator</h1>
+    <p>Calculate your total course grade with Midterm, Final, and minimum final score rules</p>
+  </header>
+
+  <form id="gradeForm" novalidate>
+    <fieldset class="exam-row" aria-label="Midterm exam inputs">
+      <div>
+        <label for="midtermScore">Midterm Score (0–100)</label>
+        <input
+          type="number"
+          id="midtermScore"
+          name="midtermScore"
+          min="0"
+          max="100"
+          step="any"
+          required
+          aria-describedby="midtermScoreHint"
+        />
+        <div class="hint" id="midtermScoreHint">Enter midterm exam score</div>
+      </div>
+      <div>
+        <label for="midtermWeight">Midterm Weight (%)</label>
+        <input
+          type="number"
+          id="midtermWeight"
+          name="midtermWeight"
+          min="0"
+          max="100"
+          step="any"
+          value="40"
+          required
+          aria-describedby="midtermWeightHint"
+        />
+        <div class="hint" id="midtermWeightHint">Weight of midterm in total grading</div>
+      </div>
+    </fieldset>
+
+    <fieldset class="exam-row" aria-label="Final exam inputs">
+      <div>
+        <label for="finalScore">Final Score (0–100)</label>
+        <input
+          type="number"
+          id="finalScore"
+          name="finalScore"
+          min="0"
+          max="100"
+          step="any"
+          required
+          aria-describedby="finalScoreHint"
+        />
+        <div class="hint" id="finalScoreHint">Enter final exam score</div>
+      </div>
+      <div>
+        <label for="finalWeight">Final Weight (%)</label>
+        <input
+          type="number"
+          id="finalWeight"
+          name="finalWeight"
+          min="0"
+          max="100"
+          step="any"
+          value="60"
+          required
+          aria-describedby="finalWeightHint"
+        />
+        <div class="hint" id="finalWeightHint">Weight of final in total grading</div>
+      </div>
+    </fieldset>
+
+    <div>
+      <label for="minFinalScore">Minimum Final Exam Score (Threshold, 0–100)</label>
+      <input
+        type="number"
+        id="minFinalScore"
+        name="minFinalScore"
+        min="0"
+        max="100"
+        step="any"
+        value="50"
+        aria-describedby="minFinalScoreHint"
+      />
+      <div class="hint" id="minFinalScoreHint">
+        Required minimum final score to avoid grade override (set 0 to disable)
+      </div>
+    </div>
+
+    <div class="validation-msg" id="validationMsg" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+    <div class="btn-group">
+      <button type="submit" id="calculateBtn">Calculate</button>
+      <button type="reset" id="resetBtn">Reset</button>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite" aria-atomic="true" hidden>
+    <h2>Results</h2>
+    <p>
+      <span id="gradeBadge" class="grade-badge" aria-label="Letter grade"></span>
+      <span id="statusLabel" class="status"></span>
+    </p>
+    <p id="finalOverrideNotice" class="notice" role="alert"></p>
+    <p id="totalPercent" aria-live="off" aria-atomic="true"></p>
+    <p class="point-breakdown" aria-live="off" aria-atomic="true"></p>
+  </section>
+
+  <details>
+    <summary>Letter Grade Scale Reference</summary>
+    <table>
+      <thead>
+        <tr>
+          <th>Letter Grade</th>
+          <th>Score Range (%)</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="gradeScaleTableBody"></tbody>
+    </table>
+  </details>
+</main>
+
+<script>
+  /* Grade scale thresholds and status definitions */
+  const GRADE_SCALE = [
+    { grade: 'AA', min: 90, max: 100, status: 'Pass', colorClass: 'pass' },
+    { grade: 'BA', min: 85, max: 89.99, status: 'Pass', colorClass: 'pass' },
+    { grade: 'BB', min: 80, max: 84.99, status: 'Pass', colorClass: 'pass' },
+    { grade: 'CB', min: 75, max: 79.99, status: 'Pass', colorClass: 'pass' },
+    { grade: 'CC', min: 70, max: 74.99, status: 'Pass', colorClass: 'pass' },
+    { grade: 'DC', min: 65, max: 69.99, status: 'Conditional Pass', colorClass: 'cond-pass' },
+    { grade: 'DD', min: 60, max: 64.99, status: 'Conditional Pass', colorClass: 'cond-pass' },
+    { grade: 'FD', min: 50, max: 59.99, status: 'Fail', colorClass: 'fail' },
+    { grade: 'FF', min: 0, max: 49.99, status: 'Fail', colorClass: 'fail' }
+  ];
+
+  const EPSILON = 1e-6; // tolerance for sum of weights
+
+  // Populate grade scale table on page load
+  const gradeScaleTableBody = document.getElementById('gradeScaleTableBody');
+  for (const {grade, min, max, status} of GRADE_SCALE) {
+    const tr = document.createElement('tr');
+    const rangeText = `${min.toFixed(2)} – ${max.toFixed(2)}`;
+    tr.innerHTML = `
+      <td>${grade}</td>
+      <td>${rangeText}</td>
+      <td>${status}</td>
+    `;
+    gradeScaleTableBody.appendChild(tr);
+  }
+
+  const form = document.getElementById('gradeForm');
+  const validationMsg = document.getElementById('validationMsg');
+  const resultSection = document.getElementById('result');
+  const gradeBadge = document.getElementById('gradeBadge');
+  const statusLabel = document.getElementById('statusLabel');
+  const finalOverrideNotice = document.getElementById('finalOverrideNotice');
+  const totalPercentDisplay = document.getElementById('totalPercent');
+  const pointBreakdownDisplay = document.querySelector('.point-breakdown');
+
+  function isValidNumber(value) {
+    return typeof value === 'number' && !isNaN(value) && value >= 0 && value <= 100;
+  }
+  function toNum(value) {
+    return value === '' ? NaN : Number(value);
+  }
+
+  function roundTwo(num) {
+    return Math.round(num * 100) / 100;
+  }
+
+  function findGrade(score) {
+    // Find grade by descending min threshold, return first matching
+    for (const {grade, min, max, status, colorClass} of GRADE_SCALE) {
+      if (score >= min - EPSILON && score <= max + EPSILON) {
+        return { grade, status, colorClass };
+      }
+    }
+    // Fallback (should never happen):
+    return { grade: 'FF', status: 'Fail', colorClass: 'fail' };
+  }
+
+  function validateInputs(midScore, midWeight, finalScore, finalWeight, minFinal) {
+    let errors = [];
+
+    if (!isValidNumber(midScore)) {
+      errors.push('Midterm Score must be a number between 0 and 100.');
+    }
+    if (!isValidNumber(finalScore)) {
+      errors.push('Final Score must be a number between 0 and 100.');
+    }
+    if (!isValidNumber(midWeight)) {
+      errors.push('Midterm Weight must be a number between 0 and 100.');
+    }
+    if (!isValidNumber(finalWeight)) {
+      errors.push('Final Weight must be a number between 0 and 100.');
+    }
+    if (!isValidNumber(minFinal)) {
+      errors.push('Minimum Final Exam Score Threshold must be a number between 0 and 100.');
+    }
+
+    if (errors.length === 0) {
+      const sumWeight = midWeight + finalWeight;
+      if (Math.abs(sumWeight - 100) > EPSILON) {
+        errors.push(`Sum of weights must be exactly 100%. Current sum: ${sumWeight.toFixed(3)}%.`);
+      }
+    }
+    return errors;
+  }
+
+  function resetValidation() {
+    validationMsg.textContent = '';
+    validationMsg.style.display = 'none';
+  }
+
+  function showValidationErrors(errors) {
+    validationMsg.textContent = errors.join(' ');
+    validationMsg.style.display = 'block';
+  }
+
+  function clearResults() {
+    resultSection.hidden = true;
+    gradeBadge.textContent = '';
+    gradeBadge.className = 'grade-badge';
+    statusLabel.textContent = '';
+    statusLabel.className = 'status';
+    finalOverrideNotice.textContent = '';
+    totalPercentDisplay.textContent = '';
+    pointBreakdownDisplay.textContent = '';
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    clearResults();
+    resetValidation();
+
+    const midtermScore = toNum(form.midtermScore.value.trim());
+    const midtermWeight = toNum(form.midtermWeight.value.trim());
+    const finalScore = toNum(form.finalScore.value.trim());
+    const finalWeight = toNum(form.finalWeight.value.trim());
+    const minFinalScore = toNum(form.minFinalScore.value.trim());
+
+    const validationErrors = validateInputs(midtermScore, midtermWeight, finalScore, finalWeight, minFinalScore);
+    if (validationErrors.length > 0) {
+      showValidationErrors(validationErrors);
+      return;
+    }
+
+    // Compute weighted totals
+    const midtermPoints = midtermScore * midtermWeight / 100;
+    const finalPoints = finalScore * finalWeight / 100;
+    const totalRaw = midtermPoints + finalPoints;
+
+    // Check minimum final score override
+    let overrideFF = false;
+    let overrideNotice = '';
+    if (minFinalScore > 0 && finalScore < minFinalScore) {
+      overrideFF = true;
+      overrideNotice = `Final score (${finalScore.toFixed(2)}) is below the required minimum (${minFinalScore.toFixed(2)}).`;
+    }
+
+    // Determine grade & status
+    let gradeInfo;
+    if (overrideFF) {
+      // Override letter grade to FF
+      gradeInfo = { grade: 'FF', status: 'Fail', colorClass: 'fail' };
+    } else {
+      gradeInfo = findGrade(totalRaw);
+    }
+
+    // Show results
+    gradeBadge.textContent = gradeInfo.grade;
+    gradeBadge.className = `grade-badge ${gradeInfo.colorClass}`;
+    statusLabel.textContent = gradeInfo.status;
+    statusLabel.className = `status ${gradeInfo.colorClass}`;
+
+    if (overrideFF) {
+      finalOverrideNotice.textContent = `Failed — Below Minimum Final Score: ${overrideNotice}`;
+      finalOverrideNotice.style.display = 'block';
+    } else {
+      finalOverrideNotice.textContent = '';
+      finalOverrideNotice.style.display = 'none';
+    }
+
+    totalPercentDisplay.textContent = `Total Weighted Score: ${totalRaw.toFixed(2)}%`;
+    pointBreakdownDisplay.textContent = `Midterm: ${midtermPoints.toFixed(2)} + Final: ${finalPoints.toFixed(2)} = ${totalRaw.toFixed(2)}`;
+
+    resultSection.hidden = false;
+
+    // Move focus to results for screen reader users
+    resultSection.focus();
+  });
+
+  form.addEventListener('reset', () => {
+    resetValidation();
+    clearResults();
+    // Reset weights to defaults explicitly
+    form.midtermWeight.value = '40';
+    form.finalWeight.value = '60';
+    form.minFinalScore.value = '50';
+    // Set reasonable state for scores inputs
+    form.midtermScore.value = '';
+    form.finalScore.value = '';
+  });
+</script>
+</body>
+</html>

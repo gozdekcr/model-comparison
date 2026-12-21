@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade calculator · midterm & final</title>
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f5f9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 1rem;
+      line-height: 1.5;
+      color: #1e2b3c;
+    }
+
+    .card {
+      max-width: 780px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+      padding: 2rem 1.75rem 2rem 1.75rem;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.5rem 1rem;
+        border-radius: 20px;
+      }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+      color: #0a1c2e;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #516b84;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+
+    /* ----- form grid ----- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    label {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1a3148;
+      letter-spacing: 0.01em;
+    }
+
+    input {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #d9e2ed;
+      border-radius: 14px;
+      font-size: 1rem;
+      background: #ffffff;
+      transition: border 0.15s ease, box-shadow 0.15s ease;
+      width: 100%;
+      font-family: inherit;
+      color: #0a1c2e;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2a6b9e;
+      box-shadow: 0 0 0 4px rgba(42, 107, 158, 0.15);
+    }
+
+    input[aria-invalid="true"] {
+      border-color: #c23737;
+      background-color: #fff8f8;
+    }
+
+    input[aria-invalid="true"]:focus {
+      box-shadow: 0 0 0 4px rgba(194, 55, 55, 0.15);
+    }
+
+    /* inline error */
+    .error-message {
+      font-size: 0.8rem;
+      color: #b52b2b;
+      margin-top: 0.1rem;
+      min-height: 1.2em;
+      font-weight: 450;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .error-message::before {
+      content: "⚠";
+      font-size: 0.85rem;
+      display: inline-block;
+      margin-right: 0.15rem;
+    }
+
+    /* weight total row */
+    .weight-check {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #f0f5fc;
+      padding: 0.75rem 1.25rem;
+      border-radius: 18px;
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #1e3b58;
+    }
+
+    .weight-check .total-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .weight-sum-value {
+      font-weight: 700;
+      background: white;
+      padding: 0.25rem 0.85rem;
+      border-radius: 30px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      color: #0d2e4a;
+    }
+
+    .weight-sum-value.valid {
+      background: #e1f3e1;
+      color: #0b5e2b;
+    }
+
+    .weight-sum-value.invalid {
+      background: #ffe1e1;
+      color: #a12b2b;
+    }
+
+    /* buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin: 1.5rem 0 1.75rem 0;
+    }
+
+    button {
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 550;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s, box-shadow 0.1s;
+      font-family: inherit;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      border: 1.5px solid #cbd7e6;
+      color: #1b3b5c;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    button:hover {
+      background: #f6faff;
+      border-color: #9bb5d1;
+    }
+
+    button:active {
+      transform: scale(0.98);
+      box-shadow: none;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #2a6b9e;
+      outline-offset: 2px;
+    }
+
+    .primary-btn {
+      background: #1d5b8c;
+      border: 1.5px solid #1d5b8c;
+      color: white;
+      box-shadow: 0 4px 8px rgba(29, 91, 140, 0.15);
+    }
+
+    .primary-btn:hover {
+      background: #154b74;
+      border-color: #154b74;
+    }
+
+    /* breakdown + result */
+    .results-section {
+      background: #f9fcff;
+      border-radius: 22px;
+      padding: 1.5rem 1.5rem 1.25rem 1.5rem;
+      border: 1px solid #e2ebf5;
+      margin-top: 0.25rem;
+    }
+
+    .breakdown-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #1b3b5c;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .breakdown-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.98rem;
+    }
+
+    .breakdown-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px dashed #cfdeed;
+      padding-bottom: 0.5rem;
+    }
+
+    .breakdown-list li:last-child {
+      border-bottom: none;
+    }
+
+    .breakdown-label {
+      font-weight: 450;
+      color: #2e4c6a;
+    }
+
+    .breakdown-value {
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-weight: 500;
+      background: #eaf1fa;
+      padding: 0.15rem 0.65rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: #174d75;
+      white-space: nowrap;
+    }
+
+    .total-grade-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 2px solid #d0dfef;
+      padding-top: 1rem;
+      margin-top: 0.2rem;
+    }
+
+    .total-label {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0f2d44;
+    }
+
+    .total-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #1d5b8c;
+      color: white;
+      padding: 0.2rem 1.2rem;
+      border-radius: 100px;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      box-shadow: 0 4px 8px rgba(29, 91, 140, 0.2);
+    }
+
+    .total-value.incomplete {
+      background: #a0b8ce;
+      box-shadow: none;
+      color: #f0f6fc;
+    }
+
+    /* tiny utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* inline error summary for weight total */
+    .weight-error-summary {
+      font-size: 0.82rem;
+      color: #b52b2b;
+      background: #fff0f0;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      font-weight: 500;
+      display: inline-block;
+      margin-left: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>📘 Grade calculator</h1>
+    <p class="subhead">Midterm &amp; final exam — weights must sum to 100%</p>
+
+    <!-- form (no submit, pure JS) -->
+    <div class="form-grid">
+      <!-- midterm score -->
+      <div class="field-group">
+        <label for="midtermScore">Midterm score (0–100)</label>
+        <input type="number" id="midtermScore" min="0" max="100" step="any" placeholder="e.g. 78" value="" aria-describedby="midtermScoreError" autocomplete="off" />
+        <div class="error-message" id="midtermScoreError" role="alert"></div>
+      </div>
+
+      <!-- midterm weight -->
+      <div class="field-group">
+        <label for="midtermWeight">Midterm weight (%)</label>
+        <input type="number" id="midtermWeight" min="0" max="100" step="any" placeholder="e.g. 40" value="" aria-describedby="midtermWeightError" autocomplete="off" />
+        <div class="error-message" id="midtermWeightError" role="alert"></div>
+      </div>
+
+      <!-- final score -->
+      <div class="field-group">
+        <label for="finalScore">Final score (0–100)</label>
+        <input type="number" id="finalScore" min="0" max="100" step="any" placeholder="e.g. 85" value="" aria-describedby="finalScoreError" autocomplete="off" />
+        <div class="error-message" id="finalScoreError" role="alert"></div>
+      </div>
+
+      <!-- final weight -->
+      <div class="field-group">
+        <label for="finalWeight">Final weight (%)</label>
+        <input type="number" id="finalWeight" min="0" max="100" step="any" placeholder="e.g. 60" value="" aria-describedby="finalWeightError" autocomplete="off" />
+        <div class="error-message" id="finalWeightError" role="alert"></div>
+      </div>
+
+      <!-- weight total check row -->
+      <div class="weight-check" id="weightCheckRow">
+        <span class="total-label">
+          <span>⚖️ Weight total</span>
+        </span>
+        <span class="weight-sum-value" id="weightSumDisplay">0%</span>
+      </div>
+    </div>
+
+    <!-- buttons -->
+    <div class="actions">
+      <button class="primary-btn" id="calculateBtn" type="button">Calculate grade</button>
+      <button id="resetBtn" type="button">Reset</button>
+    </div>
+
+    <!-- results (breakdown + total) -->
+    <section class="results-section" aria-live="polite" id="resultsSection">
+      <div class="breakdown-title">
+        <span>📊 Weighted breakdown</span>
+      </div>
+      <ul class="breakdown-list" id="breakdownList">
+        <li>
+          <span class="breakdown-label">Midterm contribution</span>
+          <span class="breakdown-value" id="midtermBreakdown">—</span>
+        </li>
+        <li>
+          <span class="breakdown-label">Final contribution</span>
+          <span class="breakdown-value" id="finalBreakdown">—</span>
+        </li>
+      </ul>
+      <div class="total-grade-container">
+        <span class="total-label">Total grade</span>
+        <span class="total-value incomplete" id="totalGradeDisplay">—</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ----- DOM references -----
+      const midtermScoreInput = document.getElementById('midtermScore');
+      const midtermWeightInput = document.getElementById('midtermWeight');
+      const finalScoreInput = document.getElementById('finalScore');
+      const finalWeightInput = document.getElementById('finalWeight');
+
+      const midtermScoreError = document.getElementById('midtermScoreError');
+      const midtermWeightError = document.getElementById('midtermWeightError');
+      const finalScoreError = document.getElementById('finalScoreError');
+      const finalWeightError = document.getElementById('finalWeightError');
+
+      const weightSumDisplay = document.getElementById('weightSumDisplay');
+      const midtermBreakdown = document.getElementById('midtermBreakdown');
+      const finalBreakdown = document.getElementById('finalBreakdown');
+      const totalGradeDisplay = document.getElementById('totalGradeDisplay');
+
+      const calculateBtn = document.getElementById('calculateBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      // ----- helper: parse a numeric input, return { value, valid, empty } -----
+      function parseNumericInput(inputEl) {
+        const raw = inputEl.value.trim();
+        if (raw === '') {
+          return { value: null, valid: false, empty: true };
+        }
+        const num = Number(raw);
+        if (isNaN(num) || !isFinite(num)) {
+          return { value: null, valid: false, empty: false };
+        }
+        return { value: num, valid: true, empty: false };
+      }
+
+      // ----- validate scores: must be 0–100 (empty = invalid but not an error if all empty) -----
+      function validateScoreField(inputEl, errorEl, fieldName) {
+        const parsed = parseNumericInput(inputEl);
+        if (parsed.empty) {
+          // empty fields are allowed only if nothing is entered; we'll treat empty as 'not ready'
+          // but no error message shown unless partially filled? The spec says invalid inputs (empty fields) should trigger errors.
+          // But we want dynamic UX: error only shown when user has typed something and left empty? 
+          // We'll set error for empty only if we are in "calculate" mode or if the user has interacted? 
+          // Simpler: show error only if the input is non-empty and invalid OR if we're in "force validation" state.
+          // We'll manage via the validateAllAndUpdate function that checks emptiness context.
+          // For now, clear error.
+          setFieldError(inputEl, errorEl, '');
+          inputEl.setAttribute('aria-invalid', 'false');
+          return { valid: false, empty: true, value: null };
+        }
+
+        if (!parsed.valid) {
+          setFieldError(inputEl, errorEl, 'Enter a valid number');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return { valid: false, empty: false, value: null };
+        }
+
+        const num = parsed.value;
+        if (num < 0 || num > 100) {
+          setFieldError(inputEl, errorEl, 'Score must be between 0 and 100');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return { valid: false, empty: false, value: null };
+        }
+
+        // valid
+        setFieldError(inputEl, errorEl, '');
+        inputEl.setAttribute('aria-invalid', 'false');
+        return { valid: true, empty: false, value: num };
+      }
+
+      // ----- validate weight: non-negative, 0–100 (but no upper bound for weight? yes 0–100 as per spec) -----
+      function validateWeightField(inputEl, errorEl) {
+        const parsed = parseNumericInput(inputEl);
+        if (parsed.empty) {
+          setFieldError(inputEl, errorEl, '');
+          inputEl.setAttribute('aria-invalid', 'false');
+          return { valid: false, empty: true, value: null };
+        }
+
+        if (!parsed.valid) {
+          setFieldError(inputEl, errorEl, 'Enter a valid number');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return { valid: false, empty: false, value: null };
+        }
+
+        const num = parsed.value;
+        if (num < 0 || num > 100) {
+          setFieldError(inputEl, errorEl, 'Weight must be between 0 and 100');
+          inputEl.setAttribute('aria-invalid', 'true');
+          return { valid: false, empty: false, value: null };
+        }
+
+        setFieldError(inputEl, errorEl, '');
+        inputEl.setAttribute('aria-invalid', 'false');
+        return { valid: true, empty: false, value: num };
+      }
+
+      function setFieldError(inputEl, errorEl, message) {
+        errorEl.textContent = message;
+      }
+
+      // ----- update weight sum indicator and return the sum (0 if invalid/empty) -----
+      function updateWeightSumIndicator(midtermWeightVal, finalWeightVal) {
+        const midtermValid = (midtermWeightVal !== null && !isNaN(midtermWeightVal));
+        const finalValid = (finalWeightVal !== null && !isNaN(finalWeightVal));
+        const sum = (midtermValid ? midtermWeightVal : 0) + (finalValid ? finalWeightVal : 0);
+
+        weightSumDisplay.textContent = sum.toFixed(1).replace(/\.0$/, '') + '%';
+
+        // update class based on sum === 100 and weights are present
+        const weightsPresent = midtermWeightInput.value.trim() !== '' && finalWeightInput.value.trim() !== '';
+        if (weightsPresent && Math.abs(sum - 100) < 0.001) {
+          weightSumDisplay.classList.add('valid');
+          weightSumDisplay.classList.remove('invalid');
+        } else if (weightsPresent || (midtermWeightInput.value.trim() !== '' || finalWeightInput.value.trim() !== '')) {
+          weightSumDisplay.classList.add('invalid');
+          weightSumDisplay.classList.remove('valid');
+        } else {
+          weightSumDisplay.classList.remove('valid', 'invalid');
+        }
+        return sum;
+      }
+
+      // ----- main update function: validates, updates errors, breakdown, total -----
+      function updateAll(forceShowEmptyErrors = false) {
+        // ---- validate each field ----
+        const midtermScoreRes = validateScoreField(midtermScoreInput, midtermScoreError);
+        const midtermWeightRes = validateWeightField(midtermWeightInput, midtermWeightError);
+        const finalScoreRes = validateScoreField(finalScoreInput, finalScoreError);
+        const finalWeightRes = validateWeightField(finalWeightInput, finalWeightError);
+
+        // ---- handle empty errors: if forceShowEmptyErrors is true, mark empty as error ----
+        if (forceShowEmptyErrors) {
+          if (midtermScoreRes.empty) {
+            setFieldError(midtermScoreInput, midtermScoreError, 'Score is required');
+            midtermScoreInput.setAttribute('aria-invalid', 'true');
+            midtermScoreRes.valid = false;
+          }
+          if (midtermWeightRes.empty) {
+            setFieldError(midtermWeightInput, midtermWeightError, 'Weight is required');
+            midtermWeightInput.setAttribute('aria-invalid', 'true');
+            midtermWeightRes.valid = false;
+          }
+          if (finalScoreRes.empty) {
+            setFieldError(finalScoreInput, finalScoreError, 'Score is required');
+            finalScoreInput.setAttribute('aria-invalid', 'true');
+            finalScoreRes.valid = false;
+          }
+          if (finalWeightRes.empty) {
+            setFieldError(finalWeightInput, finalWeightError, 'Weight is required');
+            finalWeightInput.setAttribute('aria-invalid', 'true');
+            finalWeightRes.valid = false;
+          }
+        }
+
+        // ---- weight sum validation ----
+        const midtermWeightNum = midtermWeightRes.valid ? midtermWeightRes.value : null;
+        const finalWeightNum = finalWeightRes.valid ? finalWeightRes.value : null;
+        const weightSum = updateWeightSumIndicator(midtermWeightNum, finalWeightNum);
+
+        const weightsFilled = midtermWeightInput.value.trim() !== '' && finalWeightInput.value.trim() !== '';
+        const bothWeightsValid = midtermWeightRes.valid && finalWeightRes.valid;
+
+        let weightTotalValid = false;
+        if (weightsFilled && bothWeightsValid) {
+          weightTotalValid = Math.abs(weightSum - 100) < 0.001;
+          if (!weightTotalValid) {
+            // show a special error? we don't have a dedicated error field. We'll show it in the weight check row or via weight errors? 
+            // We'll add subtle message in the weight check row (we can append but spec says inline error messages)
+            // We'll reflect it in the weightSumDisplay class already; additionally we can set error on weight fields? no, not accurate.
+            // Instead we'll display a small message inside weight check row: add a span if not exists.
+            // For simplicity we use the weightSumDisplay to show invalid and maybe add a note via title or aria.
+            // We'll use a separate element? Let's not overcomplicate; we'll handle by not showing total if invalid.
+          }
+        }
+
+        // ---- breakdown & total calculation ----
+        // Only compute if all four fields are valid and weights sum to 100
+        const allFieldsValid = midtermScoreRes.valid && midtermWeightRes.valid && finalScoreRes.valid && finalWeightRes.valid;
+        const canCompute = allFieldsValid && weightTotalValid;
+
+        if (canCompute) {
+          const midtermScore = midtermScoreRes.value;
+          const midtermWeight = midtermWeightRes.value;
+          const finalScore = finalScoreRes.value;
+          const finalWeight = finalWeightRes.value;
+
+          const midtermContribution = (midtermScore * midtermWeight) / 100;
+          const finalContribution = (finalScore * finalWeight) / 100;
+          const total = midtermContribution + finalContribution;
+
+          midtermBreakdown.textContent = `${midtermScore} × ${midtermWeight}% = ${midtermContribution.toFixed(2)}`;
+          finalBreakdown.textContent = `${finalScore} × ${finalWeight}% = ${finalContribution.toFixed(2)}`;
+          totalGradeDisplay.textContent = total.toFixed(2);
+          totalGradeDisplay.classList.remove('incomplete');
+        } else {
+          // show placeholders
+          if (midtermScoreRes.valid && midtermWeightRes.valid) {
+            const ms = midtermScoreRes.value;
+            const mw = midtermWeightRes.value;
+            const contrib = (ms * mw) / 100;
+            midtermBreakdown.textContent = `${ms} × ${mw}% = ${contrib.toFixed(2)}`;
+          } else {
+            midtermBreakdown.textContent = '—';
+          }
+
+          if (finalScoreRes.valid && finalWeightRes.valid) {
+            const fs = finalScoreRes.value;
+            const fw = finalWeightRes.value;
+            const contrib = (fs * fw) / 100;
+            finalBreakdown.textContent = `${fs} × ${fw}% = ${contrib.toFixed(2)}`;
+          } else {
+            finalBreakdown.textContent = '—';
+          }
+
+          totalGradeDisplay.textContent = '—';
+          totalGradeDisplay.classList.add('incomplete');
+        }
+
+        // if weight total is invalid but weights are filled, add a small error hint to weight fields? 
+        // We can add a message inside weight check row using the weightSumDisplay's title.
+        if (weightsFilled && bothWeightsValid && !weightTotalValid) {
+          weightSumDisplay.setAttribute('title', 'Weights must sum to 100%');
+        } else {
+          weightSumDisplay.removeAttribute('title');
+        }
+
+        // ensure errors not overwritten for empty fields when not forcing
+        if (!forceShowEmptyErrors) {
+          // Clear errors for empty fields if they are empty (no error)
+          if (midtermScoreRes.empty) { setFieldError(midtermScoreInput, midtermScoreError, ''); midtermScoreInput.setAttribute('aria-invalid','false'); }
+          if (midtermWeightRes.empty) { setFieldError(midtermWeightInput, midtermWeightError, ''); midtermWeightInput.setAttribute('aria-invalid','false'); }
+          if (finalScoreRes.empty) { setFieldError(finalScoreInput, finalScoreError, ''); finalScoreInput.setAttribute('aria-invalid','false'); }
+          if (finalWeightRes.empty) { setFieldError(finalWeightInput, finalWeightError, ''); finalWeightInput.setAttribute('aria-invalid','false'); }
+        }
+
+        // Additional: if weight sum not 100 and both weights filled and valid, we set an error-like appearance on weight fields?
+        // We can set a small error message on the weight fields? But spec says inline error messages for validation. We'll add an extra line in weight error messages? Not necessary; the weight sum indicator shows invalid.
+        // But to be thorough, we can set a custom message on both weight fields? That could be noisy. We'll leave it as visible indicator + title.
+      }
+
+      // ----- event listeners for live update -----
+      function handleInputChange() {
+        // if the user is typing, we don't want to show 'required' errors for empty fields
+        updateAll(false);
+      }
+
+      // When calculate button pressed, force show empty errors
+      function handleCalculateClick() {
+        updateAll(true);
+      }
+
+      // Reset everything
+      function handleReset() {
+        midtermScoreInput.value = '';
+        midtermWeightInput.value = '';
+        finalScoreInput.value = '';
+        finalWeightInput.value = '';
+
+        // clear errors
+        setFieldError(midtermScoreInput, midtermScoreError, '');
+        setFieldError(midtermWeightInput, midtermWeightError, '');
+        setFieldError(finalScoreInput, finalScoreError, '');
+        setFieldError(finalWeightInput, finalWeightError, '');
+
+        // remove aria-invalid
+        [midtermScoreInput, midtermWeightInput, finalScoreInput, finalWeightInput].forEach(inp => inp.setAttribute('aria-invalid', 'false'));
+
+        // reset breakdown and total
+        midtermBreakdown.textContent = '—';
+        finalBreakdown.textContent = '—';
+        totalGradeDisplay.textContent = '—';
+        totalGradeDisplay.classList.add('incomplete');
+
+        // reset weight sum display
+        weightSumDisplay.textContent = '0%';
+        weightSumDisplay.classList.remove('valid', 'invalid');
+        weightSumDisplay.removeAttribute('title');
+
+        // reset weight sum indicator (no highlight)
+        // also clear any aria stuff
+        // ensure focus? not needed
+      }
+
+      // ----- attach listeners -----
+      midtermScoreInput.addEventListener('input', handleInputChange);
+      midtermWeightInput.addEventListener('input', handleInputChange);
+      finalScoreInput.addEventListener('input', handleInputChange);
+      finalWeightInput.addEventListener('input', handleInputChange);
+
+      // optional: also run on blur to catch changes without input (e.g., arrow keys)
+      [midtermScoreInput, midtermWeightInput, finalScoreInput, finalWeightInput].forEach(el => {
+        el.addEventListener('blur', handleInputChange);
+      });
+
+      calculateBtn.addEventListener('click', handleCalculateClick);
+      resetBtn.addEventListener('click', handleReset);
+
+      // initial update (empty state) – clear errors and show placeholders
+      updateAll(false);
+
+      // keyboard support: enter should trigger calculate (if not inside a form)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && (e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON')) {
+          // if focus is on an input, calculate
+          if (e.target.tagName === 'INPUT') {
+            e.preventDefault();
+            handleCalculateClick();
+          }
+        }
+      });
+
+      // Also ensure that when user clicks reset, we clear any leftover focus? not needed.
+    })();
+  </script>
+</body>
+</html>

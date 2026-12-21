@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Grade Calculator</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --card: #FFFFFF;
+    --line: #E2E6EC;
+    --field-line: #7B8594;
+    --ink: #1B2430;
+    --muted: #525C6B;
+    --navy: #1F3A5F;
+    --pass: #2F6046;
+    --pass-bg: #EDF4EF;
+    --cond: #7F520B;
+    --cond-bg: #FCF4E3;
+    --fail: #942B3C;
+    --fail-bg: #FAEDEF;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding: 32px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(31, 58, 95, 0.07);
+  }
+  header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 1.4rem; color: var(--navy); }
+  header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+  fieldset { margin: 0 0 18px; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 600; color: var(--navy); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; margin-bottom: 4px; font-size: 0.875rem; color: var(--muted); }
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--field-line);
+    border-radius: 8px;
+  }
+  input[aria-invalid="true"] { border-color: var(--fail); box-shadow: 0 0 0 1px var(--fail); }
+  input:focus-visible, button:focus-visible, summary:focus-visible {
+    outline: 3px solid #2F6FB5;
+    outline-offset: 2px;
+  }
+  .helper { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+  .errors {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    background: var(--fail-bg);
+    color: var(--fail);
+    border: 1px solid var(--fail);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .errors ul { margin: 0; padding-left: 18px; }
+
+  .actions { display: flex; gap: 10px; }
+  button {
+    padding: 11px 20px;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 1px solid var(--navy);
+    cursor: pointer;
+  }
+  button[type="submit"] { flex: 1; background: var(--navy); color: #FFFFFF; }
+  button[type="submit"]:hover { background: #172D4A; }
+  button[type="reset"] { background: var(--card); color: var(--navy); }
+  button[type="reset"]:hover { background: var(--bg); }
+
+  .result {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .result[data-tone="pass"] { --tone: var(--pass); background: var(--pass-bg); }
+  .result[data-tone="conditional"] { --tone: var(--cond); background: var(--cond-bg); }
+  .result[data-tone="fail"] { --tone: var(--fail); background: var(--fail-bg); }
+  .result[data-tone] { border-color: var(--tone); }
+  .summary { display: flex; align-items: center; gap: 16px; }
+  .badge {
+    flex: none;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--tone);
+    color: #FFFFFF;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  .total { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
+  .status { margin: 2px 0 0; font-weight: 600; color: var(--tone); }
+  .notice { margin: 14px 0 0; color: var(--tone); font-size: 0.92rem; }
+  .breakdown { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+
+  details { margin-top: 22px; font-size: 0.9rem; }
+  summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  table { width: 100%; margin-top: 10px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 420px) {
+    body { padding: 12px; }
+    main { padding: 20px 16px; }
+    .pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Course Grade Calculator</h1>
+    <p>Weighted midterm and final grade with a minimum final score rule.</p>
+  </header>
+
+  <form id="grade-form" novalidate>
+    <fieldset>
+      <legend>Midterm Exam</legend>
+      <div class="pair">
+        <div>
+          <label for="midterm-score">Midterm score (0–100)</label>
+          <input id="midterm-score" type="number" min="0" max="100" step="any" inputmode="decimal">
+        </div>
+        <div>
+          <label for="midterm-weight">Midterm weight (%)</label>
+          <input id="midterm-weight" type="number" min="0" max="100" step="any" inputmode="decimal" value="40">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Final Exam</legend>
+      <div class="pair">
+        <div>
+          <label for="final-score">Final score (0–100)</label>
+          <input id="final-score" type="number" min="0" max="100" step="any" inputmode="decimal">
+        </div>
+        <div>
+          <label for="final-weight">Final weight (%)</label>
+          <input id="final-weight" type="number" min="0" max="100" step="any" inputmode="decimal" value="60">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend class="visually-hidden">Passing rule</legend>
+      <label for="min-final">Minimum final exam score (optional)</label>
+      <input id="min-final" type="number" min="0" max="100" step="any" inputmode="decimal" value="50" aria-describedby="min-final-help">
+      <p class="helper" id="min-final-help">A final score below this gives FF. Enter 0 or leave blank to disable.</p>
+    </fieldset>
+
+    <div class="errors" id="errors" role="alert" hidden></div>
+
+    <div class="actions">
+      <button type="submit">Calculate</button>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+
+  <div aria-live="polite" aria-atomic="true">
+    <section class="result" id="result" aria-label="Result" hidden>
+      <div class="summary">
+        <div class="badge"><span class="visually-hidden">Letter grade </span><span id="letter"></span></div>
+        <div>
+          <p class="total"><span class="visually-hidden">Total </span><span id="total"></span></p>
+          <p class="status" id="status"></p>
+        </div>
+      </div>
+      <p class="notice" id="notice" hidden></p>
+      <p class="breakdown" id="breakdown"></p>
+    </section>
+  </div>
+
+  <details>
+    <summary>Letter grade reference</summary>
+    <table>
+      <thead>
+        <tr><th scope="col">Grade</th><th scope="col">Score range</th><th scope="col">Status</th></tr>
+      </thead>
+      <tbody id="scale-body"></tbody>
+    </table>
+  </details>
+</main>
+
+<script>
+  // ===== GRADE CUTOFFS: edit here. Keep ordered from highest to lowest. =====
+  const GRADE_SCALE = [
+    { letter: 'AA', min: 90, tone: 'pass' },
+    { letter: 'BA', min: 85, tone: 'pass' },
+    { letter: 'BB', min: 80, tone: 'pass' },
+    { letter: 'CB', min: 75, tone: 'pass' },
+    { letter: 'CC', min: 70, tone: 'pass' },
+    { letter: 'DC', min: 65, tone: 'conditional' },
+    { letter: 'DD', min: 60, tone: 'conditional' },
+    { letter: 'FD', min: 50, tone: 'fail' },
+    { letter: 'FF', min: 0,  tone: 'fail' }
+  ];
+  // ==========================================================================
+
+  const STATUS_LABELS = { pass: 'Pass', conditional: 'Conditional Pass', fail: 'Fail' };
+  const TOLERANCE = 1e-6;
+
+  const $ = (id) => document.getElementById(id);
+  const form = $('grade-form');
+  const errorBox = $('errors');
+  const result = $('result');
+
+  const FIELDS = [
+    { key: 'midtermScore',  id: 'midterm-score',  name: 'Midterm score' },
+    { key: 'midtermWeight', id: 'midterm-weight', name: 'Midterm weight' },
+    { key: 'finalScore',    id: 'final-score',    name: 'Final score' },
+    { key: 'finalWeight',   id: 'final-weight',   name: 'Final weight' },
+    { key: 'minFinal',      id: 'min-final',      name: 'Minimum final exam score', optional: true }
+  ];
+
+  function clearErrors() {
+    errorBox.hidden = true;
+    errorBox.replaceChildren();
+    FIELDS.forEach(({ id }) => {
+      const input = $(id);
+      input.removeAttribute('aria-invalid');
+      if (id !== 'min-final') input.removeAttribute('aria-describedby');
+    });
+    $('min-final').setAttribute('aria-describedby', 'min-final-help');
+  }
+
+  function markInvalid(id) {
+    const input = $(id);
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', id === 'min-final' ? 'min-final-help errors' : 'errors');
+  }
+
+  function readInputs() {
+    const values = {};
+    const messages = [];
+    const invalid = [];
+
+    FIELDS.forEach(({ key, id, name, optional }) => {
+      const input = $(id);
+      const raw = input.value.trim();
+      // badInput catches text such as "1e" that the browser reports as an empty value.
+      if (optional && raw === '' && !input.validity.badInput) {
+        values[key] = 0;
+        return;
+      }
+      const number = Number(raw);
+      if (raw === '' || !Number.isFinite(number) || number < 0 || number > 100) {
+        messages.push(`${name} must be a number between 0 and 100.`);
+        invalid.push(id);
+        return;
+      }
+      values[key] = number;
+    });
+
+    const { midtermWeight, finalWeight } = values;
+    if (midtermWeight !== undefined && finalWeight !== undefined) {
+      const sum = midtermWeight + finalWeight;
+      if (Math.abs(sum - 100) > TOLERANCE) {
+        messages.push(`Weights must add up to 100%. The current sum is ${Number(sum.toFixed(6))}%.`);
+        invalid.push('midterm-weight', 'final-weight');
+      }
+    }
+
+    return { values, messages, invalid };
+  }
+
+  function showErrors(messages, invalid) {
+    const list = document.createElement('ul');
+    messages.forEach((message) => {
+      const item = document.createElement('li');
+      item.textContent = message;
+      list.append(item);
+    });
+    errorBox.append(list);
+    errorBox.hidden = false;
+    invalid.forEach(markInvalid);
+    $(invalid[0]).focus();
+  }
+
+  function calculate({ midtermScore, midtermWeight, finalScore, finalWeight, minFinal }) {
+    const midtermPoints = (midtermScore * midtermWeight) / 100;
+    const finalPoints = (finalScore * finalWeight) / 100;
+    // Strip binary floating-point noise only (e.g. 59.99999999999999 -> 60).
+    const total = Number((midtermPoints + finalPoints).toFixed(9));
+    const belowMinimum = minFinal > 0 && finalScore < minFinal;
+    const grade = belowMinimum
+      ? GRADE_SCALE[GRADE_SCALE.length - 1]
+      : GRADE_SCALE.find(({ min }) => total >= min);
+
+    return { midtermPoints, finalPoints, total, belowMinimum, grade };
+  }
+
+  function render(values) {
+    const { midtermPoints, finalPoints, total, belowMinimum, grade } = calculate(values);
+
+    result.dataset.tone = grade.tone;
+    $('letter').textContent = grade.letter;
+    $('total').textContent = `${total.toFixed(2)}%`;
+    $('status').textContent = belowMinimum
+      ? 'Failed — Below Minimum Final Score'
+      : STATUS_LABELS[grade.tone];
+    $('notice').hidden = !belowMinimum;
+    $('notice').textContent = belowMinimum
+      ? `Final score (${values.finalScore}) is below the required minimum (${values.minFinal}). The letter grade is set to FF regardless of the weighted total.`
+      : '';
+    $('breakdown').textContent =
+      `Midterm: ${midtermPoints.toFixed(2)} + Final: ${finalPoints.toFixed(2)} = ${total.toFixed(2)}`;
+    result.hidden = false;
+  }
+
+  function buildReferenceTable() {
+    GRADE_SCALE.forEach(({ letter, min, tone }, index) => {
+      const upper = index === 0 ? 100 : Number((GRADE_SCALE[index - 1].min - 0.01).toFixed(2));
+      const row = document.createElement('tr');
+      [letter, `${min} – ${upper}`, STATUS_LABELS[tone]].forEach((text) => {
+        const cell = document.createElement('td');
+        cell.textContent = text;
+        row.append(cell);
+      });
+      $('scale-body').append(row);
+    });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clearErrors();
+    const { values, messages, invalid } = readInputs();
+    if (messages.length) {
+      result.hidden = true;
+      showErrors(messages, invalid);
+      return;
+    }
+    render(values);
+  });
+
+  // The native reset restores the default values; this clears the output.
+  form.addEventListener('reset', () => {
+    clearErrors();
+    result.hidden = true;
+    $('midterm-score').focus();
+  });
+
+  // Hide an outdated result as soon as any input changes.
+  form.addEventListener('input', () => { result.hidden = true; });
+
+  buildReferenceTable();
+</script>
+</body>
+</html>

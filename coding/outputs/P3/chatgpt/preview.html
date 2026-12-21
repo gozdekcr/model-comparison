@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Grade Calculator</title>
+
+    <style>
+        :root {
+            --primary: #3157d5;
+            --primary-dark: #2444b5;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #20283a;
+            --muted: #68738a;
+            --border: #dce2ed;
+            --error: #c62828;
+            --success: #18794e;
+            --soft-blue: #eef2ff;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--background);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 540px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 8px 30px rgba(32, 40, 58, 0.06);
+        }
+
+        header {
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 750;
+            letter-spacing: -0.8px;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .input-section {
+            margin-bottom: 24px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            height: 46px;
+            padding: 0 38px 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:hover {
+            border-color: #aebbd3;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(49, 87, 213, 0.12);
+        }
+
+        input[aria-invalid="true"] {
+            border-color: var(--error);
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .error-message {
+            min-height: 17px;
+            color: var(--error);
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .weight-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            margin-top: 16px;
+            border-radius: 9px;
+            background: var(--soft-blue);
+            font-size: 13px;
+        }
+
+        .weight-info span:first-child {
+            color: var(--muted);
+        }
+
+        .weight-total {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .weight-total.invalid {
+            color: var(--error);
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        button {
+            height: 46px;
+            border-radius: 9px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        button:focus-visible {
+            outline: 3px solid rgba(49, 87, 213, 0.35);
+            outline-offset: 3px;
+        }
+
+        .calculate-btn {
+            flex: 1;
+            background: var(--primary);
+            color: white;
+        }
+
+        .calculate-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .reset-btn {
+            padding: 0 22px;
+            background: #eef0f5;
+            color: var(--text);
+        }
+
+        .reset-btn:hover {
+            background: #e1e5ed;
+        }
+
+        .result-section {
+            border-top: 1px solid var(--border);
+            padding-top: 24px;
+        }
+
+        .result-heading {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .result-card {
+            padding: 22px;
+            background: var(--soft-blue);
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .result-value {
+            color: var(--primary);
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+        }
+
+        .result-placeholder {
+            color: #8792a8;
+        }
+
+        .breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .breakdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .breakdown-label {
+            color: var(--muted);
+        }
+
+        .breakdown-value {
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .breakdown-total {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+            margin-top: 3px;
+            font-size: 14px;
+        }
+
+        .breakdown-total .breakdown-value {
+            color: var(--primary);
+        }
+
+        .result-status {
+            min-height: 20px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 12px;
+                align-items: flex-start;
+            }
+
+            .container {
+                padding: 23px 18px;
+                margin: auto 0;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .input-grid {
+                gap: 12px;
+            }
+
+            .result-value {
+                font-size: 36px;
+            }
+
+            .reset-btn {
+                padding: 0 16px;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header>
+            <p class="eyebrow">Student Toolkit</p>
+            <h1>Grade Calculator</h1>
+            <p class="subtitle">
+                Calculate your total course grade using your exam scores and their weights.
+            </p>
+        </header>
+
+        <form id="gradeForm" novalidate>
+
+            <section class="input-section" aria-labelledby="midterm-heading">
+                <h2 class="section-title" id="midterm-heading">Midterm Exam</h2>
+
+                <div class="input-grid">
+
+                    <div class="field">
+                        <label for="midtermScore">Midterm Score</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="midtermScore"
+                                name="midtermScore"
+                                placeholder="e.g. 80"
+                                min="0"
+                                max="100"
+                                step="any"
+                                inputmode="decimal"
+                                aria-describedby="midtermScoreError"
+                                aria-invalid="false"
+                            >
+                            <span class="input-suffix">/ 100</span>
+                        </div>
+                        <span class="error-message" id="midtermScoreError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="midtermWeight">Midterm Weight</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="midtermWeight"
+                                name="midtermWeight"
+                                placeholder="e.g. 40"
+                                min="0"
+                                max="100"
+                                step="any"
+                                inputmode="decimal"
+                                aria-describedby="midtermWeightError"
+                                aria-invalid="false"
+                            >
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <span class="error-message" id="midtermWeightError"></span>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="input-section" aria-labelledby="final-heading">
+                <h2 class="section-title" id="final-heading">Final Exam</h2>
+
+                <div class="input-grid">
+
+                    <div class="field">
+                        <label for="finalScore">Final Score</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="finalScore"
+                                name="finalScore"
+                                placeholder="e.g. 90"
+                                min="0"
+                                max="100"
+                                step="any"
+                                inputmode="decimal"
+                                aria-describedby="finalScoreError"
+                                aria-invalid="false"
+                            >
+                            <span class="input-suffix">/ 100</span>
+                        </div>
+                        <span class="error-message" id="finalScoreError"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="finalWeight">Final Weight</label>
+                        <div class="input-wrapper">
+                            <input
+                                type="number"
+                                id="finalWeight"
+                                name="finalWeight"
+                                placeholder="e.g. 60"
+                                min="0"
+                                max="100"
+                                step="any"
+                                inputmode="decimal"
+                                aria-describedby="finalWeightError"
+                                aria-invalid="false"
+                            >
+                            <span class="input-suffix">%</span>
+                        </div>
+                        <span class="error-message" id="finalWeightError"></span>
+                    </div>
+
+                </div>
+
+                <div class="weight-info">
+                    <span>Total Weight</span>
+                    <span class="weight-total" id="weightTotal">0% / 100%</span>
+                </div>
+
+            </section>
+
+            <div class="actions">
+                <button type="submit" class="calculate-btn">
+                    Calculate Grade
+                </button>
+                <button type="button" class="reset-btn" id="resetBtn">
+                    Reset
+                </button>
+            </div>
+
+        </form>
+
+        <section class="result-section" aria-labelledby="result-heading">
+
+            <h2 class="result-heading" id="result-heading">Your Results</h2>
+
+            <div class="result-card" aria-live="polite" aria-atomic="true">
+                <p class="result-label">Total Course Grade</p>
+                <p class="result-value result-placeholder" id="totalGrade">--.--</p>
+            </div>
+
+            <div class="breakdown" aria-label="Grade breakdown">
+
+                <div class="breakdown-row">
+                    <span class="breakdown-label">Midterm Contribution</span>
+                    <span class="breakdown-value" id="midtermContribution">--</span>
+                </div>
+
+                <div class="breakdown-row">
+                    <span class="breakdown-label">Final Contribution</span>
+                    <span class="breakdown-value" id="finalContribution">--</span>
+                </div>
+
+                <div class="breakdown-row breakdown-total">
+                    <span class="breakdown-label">Total Weighted Grade</span>
+                    <span class="breakdown-value" id="breakdownTotal">--</span>
+                </div>
+
+            </div>
+
+            <p class="result-status" id="resultStatus" role="status">
+                Enter your exam scores and weights to get started.
+            </p>
+
+        </section>
+
+        <footer>
+            All calculations happen locally in your browser.
+        </footer>
+
+    </main>
+
+    <script>
+        "use strict";
+
+        // DOM elements
+        const form = document.getElementById("gradeForm");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const inputs = {
+            midtermScore: document.getElementById("midtermScore"),
+            midtermWeight: document.getElementById("midtermWeight"),
+            finalScore: document.getElementById("finalScore"),
+            finalWeight: document.getElementById("finalWeight")
+        };
+
+        const errorElements = {
+            midtermScore: document.getElementById("midtermScoreError"),
+            midtermWeight: document.getElementById("midtermWeightError"),
+            finalScore: document.getElementById("finalScoreError"),
+            finalWeight: document.getElementById("finalWeightError")
+        };
+
+        const output = {
+            weightTotal: document.getElementById("weightTotal"),
+            totalGrade: document.getElementById("totalGrade"),
+            midtermContribution: document.getElementById("midtermContribution"),
+            finalContribution: document.getElementById("finalContribution"),
+            breakdownTotal: document.getElementById("breakdownTotal"),
+            resultStatus: document.getElementById("resultStatus")
+        };
+
+
+        // Read and validate an individual input
+        function validateField(name) {
+            const input = inputs[name];
+            const value = input.value.trim();
+
+            if (value === "") {
+                return "This field is required.";
+            }
+
+            const number = Number(value);
+
+            if (!Number.isFinite(number)) {
+                return "Please enter a valid number.";
+            }
+
+            const isWeight = name.toLowerCase().includes("weight");
+
+            if (number < 0 || number > 100) {
+                return isWeight
+                    ? "Weight must be between 0 and 100%."
+                    : "Score must be between 0 and 100.";
+            }
+
+            return "";
+        }
+
+
+        // Display or clear an inline validation error
+        function setFieldError(name, message) {
+            errorElements[name].textContent = message;
+            inputs[name].setAttribute(
+                "aria-invalid",
+                message ? "true" : "false"
+            );
+        }
+
+
+        // Validate all fields and return the parsed values
+        function validateForm() {
+            const values = {};
+            let isValid = true;
+
+            Object.keys(inputs).forEach(name => {
+                const error = validateField(name);
+
+                setFieldError(name, error);
+
+                if (error) {
+                    isValid = false;
+                } else {
+                    values[name] = Number(inputs[name].value);
+                }
+            });
+
+            if (isValid) {
+                const weightSum =
+                    values.midtermWeight + values.finalWeight;
+
+                if (Math.abs(weightSum - 100) > 0.000001) {
+                    setFieldError(
+                        "midtermWeight",
+                        "Midterm and final weights must total 100%."
+                    );
+
+                    setFieldError(
+                        "finalWeight",
+                        "Combined weights must equal 100%."
+                    );
+
+                    isValid = false;
+                }
+            }
+
+            return {
+                isValid,
+                values
+            };
+        }
+
+
+        // Calculate weighted contributions
+        function calculateGrade(values) {
+            const midtermContribution =
+                values.midtermScore * values.midtermWeight / 100;
+
+            const finalContribution =
+                values.finalScore * values.finalWeight / 100;
+
+            const total =
+                midtermContribution + finalContribution;
+
+            return {
+                midtermContribution,
+                finalContribution,
+                total
+            };
+        }
+
+
+        // Format numbers consistently
+        function formatNumber(number) {
+            return number.toFixed(2);
+        }
+
+
+        // Update the displayed weight sum
+        function updateWeightTotal() {
+            const midterm = inputs.midtermWeight.value.trim();
+            const final = inputs.finalWeight.value.trim();
+
+            const midtermNumber = midterm === "" ? 0 : Number(midterm);
+            const finalNumber = final === "" ? 0 : Number(final);
+
+            if (
+                !Number.isFinite(midtermNumber) ||
+                !Number.isFinite(finalNumber)
+            ) {
+                output.weightTotal.textContent = "Invalid input";
+                output.weightTotal.classList.add("invalid");
+                return;
+            }
+
+            const sum = midtermNumber + finalNumber;
+
+            output.weightTotal.textContent =
+                `${formatNumber(sum)}% / 100%`;
+
+            output.weightTotal.classList.toggle(
+                "invalid",
+                Math.abs(sum - 100) > 0.000001
+            );
+        }
+
+
+        // Render the calculated results
+        function displayResults(result, values) {
+            output.totalGrade.textContent =
+                formatNumber(result.total);
+
+            output.totalGrade.classList.remove("result-placeholder");
+
+            output.midtermContribution.textContent =
+                `${formatNumber(values.midtermScore)} × ` +
+                `${formatNumber(values.midtermWeight)}% = ` +
+                formatNumber(result.midtermContribution);
+
+            output.finalContribution.textContent =
+                `${formatNumber(values.finalScore)} × ` +
+                `${formatNumber(values.finalWeight)}% = ` +
+                formatNumber(result.finalContribution);
+
+            output.breakdownTotal.textContent =
+                formatNumber(result.total);
+
+            output.resultStatus.textContent =
+                "Your grade has been calculated successfully.";
+        }
+
+
+        // Clear displayed results
+        function clearResults() {
+            output.totalGrade.textContent = "--.--";
+            output.totalGrade.classList.add("result-placeholder");
+
+            output.midtermContribution.textContent = "--";
+            output.finalContribution.textContent = "--";
+            output.breakdownTotal.textContent = "--";
+
+            output.resultStatus.textContent =
+                "Enter your exam scores and weights to get started.";
+        }
+
+
+        // Main calculation function
+        function calculate() {
+            updateWeightTotal();
+
+            const validation = validateForm();
+
+            if (!validation.isValid) {
+                clearResults();
+
+                output.resultStatus.textContent =
+                    "Please correct the highlighted fields.";
+
+                return;
+            }
+
+            const result = calculateGrade(validation.values);
+
+            displayResults(result, validation.values);
+        }
+
+
+        // Update results dynamically as the user types
+        Object.values(inputs).forEach(input => {
+            input.addEventListener("input", () => {
+                calculate();
+            });
+        });
+
+
+        // Handle form submission
+        form.addEventListener("submit", event => {
+            event.preventDefault();
+            calculate();
+        });
+
+
+        // Reset all fields, errors and results
+        resetBtn.addEventListener("click", () => {
+            form.reset();
+
+            Object.keys(inputs).forEach(name => {
+                setFieldError(name, "");
+            });
+
+            updateWeightTotal();
+            clearResults();
+
+            inputs.midtermScore.focus();
+        });
+
+
+        // Initialize the application
+        updateWeightTotal();
+        clearResults();
+
+    </script>
+
+</body>
+</html>

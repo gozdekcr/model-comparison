@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Course Grade Calculator</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f7f9fc;
+      --bg-input: #ffffff;
+      --bg-track: #e2e8f0;
+
+      --border-card: #dde3ec;
+      --border-subtle: #e2e8f0;
+      --border-input: #bcc6d4;
+      --border-input-hover: #8b9bb0;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #5b697c;
+
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #e8f0fe;
+      --accent-border: #93b4f8;
+      --focus-ring: #2563eb;
+
+      --bar-neutral: #64748b;
+      --bar-progress: #2563eb;
+      --bar-pass: #15803d;
+      --bar-fail: #b91c1c;
+
+      --badge-neutral-bg: #e2e8f0;
+      --badge-neutral-text: #334155;
+      --badge-progress-bg: #dbeafe;
+      --badge-progress-text: #1e40af;
+      --badge-pass-bg: #dcfce7;
+      --badge-pass-text: #166534;
+      --badge-fail-bg: #fee2e2;
+      --badge-fail-text: #991b1b;
+
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+      --warn-btn-bg: #92400e;
+      --warn-btn-text: #ffffff;
+      --warn-btn-hover: #78350f;
+
+      --danger-bg: #fef2f2;
+      --danger-border: #f87171;
+      --danger-text: #991b1b;
+
+      --success-bg: #f0fdf4;
+      --success-border: #4ade80;
+      --success-text: #166534;
+
+      --info-bg: #eff6ff;
+      --info-border: #60a5fa;
+      --info-text: #1e3a8a;
+
+      --marker-fill: #0f172a;
+      --marker-ring: #ffffff;
+
+      --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --radius-pill: 999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0b1120;
+        --bg-card: #111827;
+        --bg-subtle: #1a2436;
+        --bg-input: #0f172a;
+        --bg-track: #2b384d;
+
+        --border-card: #263244;
+        --border-subtle: #293548;
+        --border-input: #42526a;
+        --border-input-hover: #64748b;
+
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #9fb0c7;
+
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: #1e3a5f;
+        --accent-border: #3b82f6;
+        --focus-ring: #60a5fa;
+
+        --bar-neutral: #94a3b8;
+        --bar-progress: #60a5fa;
+        --bar-pass: #4ade80;
+        --bar-fail: #f87171;
+
+        --badge-neutral-bg: #293548;
+        --badge-neutral-text: #e2e8f0;
+        --badge-progress-bg: #1e3a5f;
+        --badge-progress-text: #bfdbfe;
+        --badge-pass-bg: #143627;
+        --badge-pass-text: #86efac;
+        --badge-fail-bg: #44191e;
+        --badge-fail-text: #fca5a5;
+
+        --warn-bg: #3b2608;
+        --warn-border: #d97706;
+        --warn-text: #fde68a;
+        --warn-btn-bg: #f59e0b;
+        --warn-btn-text: #1c1917;
+        --warn-btn-hover: #fbbf24;
+
+        --danger-bg: #3a161a;
+        --danger-border: #ef4444;
+        --danger-text: #fecaca;
+
+        --success-bg: #102e20;
+        --success-border: #22c55e;
+        --success-text: #bbf7d0;
+
+        --info-bg: #162a4a;
+        --info-border: #3b82f6;
+        --info-text: #dbeafe;
+
+        --marker-fill: #f8fafc;
+        --marker-ring: #0f172a;
+
+        --shadow-card: 0 20px 44px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(148, 163, 184, 0.08);
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 28px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+
+    /* Typography helpers */
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .app-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--bg-track);
+      border-color: var(--border-input-hover);
+    }
+
+    .btn-reset svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Form sections */
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .preset-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .preset-group {
+      display: inline-flex;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 11px;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .preset-btn:hover {
+      color: var(--text-primary);
+      background-color: var(--bg-track);
+    }
+
+    .preset-btn.is-active {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .preset-btn.is-active {
+        color: #dbeafe;
+      }
+    }
+
+    /* Assessment rows */
+    .assessment-block {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      padding: 12px 14px;
+    }
+
+    .assessment-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field input {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .field input.has-suffix {
+      padding-right: 30px;
+    }
+
+    .field input::-webkit-outer-spin-button,
+    .field input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .field input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .field input:hover:not([aria-invalid="true"]) {
+      border-color: var(--border-input-hover);
+    }
+
+    .field input[aria-invalid="true"] {
+      border-color: var(--danger-border);
+      background-color: var(--danger-bg);
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 11px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .field-error {
+      margin: 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--danger-text);
+      line-height: 1.35;
+    }
+
+    /* Weight sum warning banner */
+    .weight-warning {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .btn-balance {
+      appearance: none;
+      border: none;
+      border-radius: 7px;
+      background-color: var(--warn-btn-bg);
+      color: var(--warn-btn-text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-balance:hover {
+      background-color: var(--warn-btn-hover);
+    }
+
+    /* Target row */
+    .target-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 136px;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+    }
+
+    .target-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .target-copy label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .target-hint {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Results card */
+    .results-section {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-card {
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      padding: 18px 16px;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .result-kicker {
+      margin: 0 0 2px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .score-display {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      line-height: 1.05;
+    }
+
+    .score-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .score-max {
+      font-size: 1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .result-caption {
+      margin: 5px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      min-height: 1.25em;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge[data-tone="neutral"] {
+      background-color: var(--badge-neutral-bg);
+      color: var(--badge-neutral-text);
+    }
+
+    .status-badge[data-tone="progress"] {
+      background-color: var(--badge-progress-bg);
+      color: var(--badge-progress-text);
+    }
+
+    .status-badge[data-tone="pass"] {
+      background-color: var(--badge-pass-bg);
+      color: var(--badge-pass-text);
+    }
+
+    .status-badge[data-tone="fail"] {
+      background-color: var(--badge-fail-bg);
+      color: var(--badge-fail-text);
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      position: relative;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-track);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background-color: var(--bar-neutral);
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+    }
+
+    .progress-fill[data-tone="progress"] {
+      background-color: var(--bar-progress);
+    }
+
+    .progress-fill[data-tone="pass"] {
+      background-color: var(--bar-pass);
+    }
+
+    .progress-fill[data-tone="fail"] {
+      background-color: var(--bar-fail);
+    }
+
+    .target-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      transform: translateX(-50%);
+      background-color: var(--marker-fill);
+      box-shadow: 0 0 0 1px var(--marker-ring);
+      pointer-events: none;
+      transition: left 200ms ease;
+    }
+
+    .progress-scale {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+
+    .progress-scale-target {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Formula breakdown */
+    .breakdown {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    .breakdown-label {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .formula-line {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .formula-line.is-placeholder {
+      font-family: var(--font-sans);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .formula-term {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .formula-term.is-pending {
+      color: var(--text-muted);
+      border-style: dashed;
+    }
+
+    .formula-term.is-total {
+      font-weight: 700;
+      border-color: var(--border-input);
+    }
+
+    .formula-op {
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Target Final Score Helper */
+    .helper-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .helper-card[data-tone="info"] {
+      background-color: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-text);
+    }
+
+    .helper-card[data-tone="success"] {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .helper-card[data-tone="danger"] {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .helper-card[data-tone="warning"] {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .helper-title {
+      margin: 0 0 3px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .helper-message {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    .helper-sub {
+      margin: 4px 0 0;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+
+      .app {
+        padding: 18px 14px;
+        border-radius: 14px;
+      }
+
+      .app-title {
+        font-size: 1.2rem;
+      }
+
+      .field-grid {
+        gap: 10px;
+      }
+
+      .target-row {
+        grid-template-columns: minmax(0, 1fr) 112px;
+        gap: 10px;
+      }
+
+      .score-value {
+        font-size: 2rem;
+      }
+
+      .preset-bar {
+        gap: 8px;
+      }
+
+      .preset-btn {
+        padding: 6px 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">Course Grade Calculator</h1>
+        <p class="app-subtitle">Weighted average &amp; target final exam planner</p>
+      </div>
+      <button type="button" id="reset-btn" class="btn-reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        Reset
+      </button>
+    </header>
+
+    <form id="calc-form" class="calc-form" novalidate>
+      <div class="preset-bar">
+        <span id="preset-label" class="preset-label">Weight presets</span>
+        <div class="preset-group" role="group" aria-labelledby="preset-label">
+          <button type="button" class="preset-btn" data-preset="30-70" data-midterm="30" data-final="70" aria-pressed="false">30/70</button>
+          <button type="button" class="preset-btn is-active" data-preset="40-60" data-midterm="40" data-final="60" aria-pressed="true">40/60</button>
+          <button type="button" class="preset-btn" data-preset="50-50" data-midterm="50" data-final="50" aria-pressed="false">50/50</button>
+        </div>
+      </div>
+
+      <section class="assessment-block" aria-labelledby="midterm-heading">
+        <div id="midterm-heading" class="assessment-heading">Midterm</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="midterm-weight">Weight (%)</label>
+            <div class="input-wrap">
+              <input
+                id="midterm-weight"
+                class="has-suffix"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                max="100"
+                value="40"
+                placeholder="40"
+                autocomplete="off"
+                aria-describedby="midterm-weight-error"
+              >
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+            <p id="midterm-weight-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="midterm-score">Score (0–100)</label>
+            <input
+              id="midterm-score"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              min="0"
+              max="100"
+              value=""
+              placeholder="Not entered"
+              autocomplete="off"
+              aria-describedby="midterm-score-error"
+            >
+            <p id="midterm-score-error" class="field-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="assessment-block" aria-labelledby="final-heading">
+        <div id="final-heading" class="assessment-heading">Final</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="final-weight">Weight (%)</label>
+            <div class="input-wrap">
+              <input
+                id="final-weight"
+                class="has-suffix"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                max="100"
+                value="60"
+                placeholder="60"
+                autocomplete="off"
+                aria-describedby="final-weight-error"
+              >
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+            <p id="final-weight-error" class="field-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="final-score">Score (0–100)</label>
+            <input
+              id="final-score"
+              type="number"
+              inputmode="decimal"
+              step="any"
+              min="0"
+              max="100"
+              value=""
+              placeholder="Not entered"
+              autocomplete="off"
+              aria-describedby="final-score-error"
+            >
+            <p id="final-score-error" class="field-error" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <div id="weight-warning" class="weight-warning" role="alert" hidden>
+        <span id="weight-warning-text" class="num"></span>
+        <button type="button" id="balance-btn" class="btn-balance">Balance to 100%</button>
+      </div>
+
+      <div class="target-row">
+        <div class="target-copy">
+          <label for="target-score">Target Total Score</label>
+          <p class="target-hint">Passing threshold used for status &amp; final helper</p>
+        </div>
+        <div class="field">
+          <input
+            id="target-score"
+            type="number"
+            inputmode="decimal"
+            step="any"
+            min="0"
+            max="100"
+            value="60"
+            placeholder="60"
+            autocomplete="off"
+            aria-describedby="target-score-error"
+          >
+          <p id="target-score-error" class="field-error" hidden></p>
+        </div>
+      </div>
+    </form>
+
+    <section class="results-section" aria-live="polite" aria-atomic="false" aria-label="Calculated results">
+      <div class="result-card">
+        <div class="result-top">
+          <div>
+            <p id="result-kicker" class="result-kicker">Course Total</p>
+            <div class="score-display">
+              <span id="score-value" class="score-value">—</span>
+              <span class="score-max">/ 100</span>
+            </div>
+            <p id="result-caption" class="result-caption">Enter your exam scores to calculate your grade.</p>
+          </div>
+          <span id="status-badge" class="status-badge" data-tone="neutral">Awaiting scores</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Course grade progress out of 100"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuetext="No score entered yet"
+          >
+            <div id="progress-fill" class="progress-fill" data-tone="neutral"></div>
+            <div id="target-marker" class="target-marker" style="left: 60%;"></div>
+          </div>
+          <div class="progress-scale">
+            <span>0</span>
+            <span id="scale-target" class="progress-scale-target">Target: 60</span>
+            <span>100</span>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <p class="breakdown-label">Formula Breakdown</p>
+          <div id="formula-line" class="formula-line is-placeholder">Enter scores above to see the step-by-step calculation.</div>
+        </div>
+      </div>
+
+      <div id="helper-card" class="helper-card" data-tone="neutral">
+        <p class="helper-title">Target Final Score Helper</p>
+        <p id="helper-message" class="helper-message">Enter your Midterm score to see what you need on the Final.</p>
+        <p id="helper-sub" class="helper-sub" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DEFAULTS = Object.freeze({
+        midtermWeight: 40,
+        finalWeight: 60,
+        targetScore: 60
+      });
+
+      const EPS = 1e-9;
+
+      /* =====================================================================
+         Pure calculation & formatting helpers (zero DOM access)
+         ===================================================================== */
+
+      function roundTo(value, decimals) {
+        if (typeof value !== 'number' || !Number.isFinite(value)) {
+          return 0;
+        }
+        const factor = Math.pow(10, decimals);
+        const sign = value < 0 ? -1 : 1;
+        const rounded = (sign * Math.round((Math.abs(value) * factor) + EPS)) / factor;
+        return Object.is(rounded, -0) ? 0 : rounded;
+      }
+
+      function formatNumber(value, maxDecimals = 2) {
+        if (typeof value !== 'number' || !Number.isFinite(value)) {
+          return '';
+        }
+        const rounded = roundTo(value, maxDecimals);
+        if (Object.is(rounded, -0) || rounded === 0) {
+          return '0';
+        }
+        return rounded.toFixed(maxDecimals).replace(/\.?0+$/, '');
+      }
+
+      function formatThresholdAware(value, boundary) {
+        const std = formatNumber(value, 2);
+        if (Math.abs(value - boundary) > EPS && std === formatNumber(boundary, 2)) {
+          return formatNumber(value, 4);
+        }
+        return std;
+      }
+
+      function parseBoundedField(rawValue, isBadInput, fieldLabel) {
+        if (isBadInput) {
+          return {
+            status: 'invalid',
+            value: null,
+            error: `Enter a valid number for ${fieldLabel}.`
+          };
+        }
+
+        const trimmed = String(rawValue).trim();
+        if (trimmed === '') {
+          return { status: 'empty', value: null, error: null };
+        }
+
+        const parsed = Number(trimmed);
+        if (!Number.isFinite(parsed)) {
+          return {
+            status: 'invalid',
+            value: null,
+            error: `Enter a valid number for ${fieldLabel}.`
+          };
+        }
+
+        if (parsed < 0 || parsed > 100) {
+          return {
+            status: 'invalid',
+            value: null,
+            error: 'Must be between 0 and 100.'
+          };
+        }
+
+        return { status: 'valid', value: parsed, error: null };
+      }
+
+      function detectActivePreset(mwField, fwField) {
+        if (mwField.status !== 'valid' || fwField.status !== 'valid') {
+          return null;
+        }
+        const mw = mwField.value;
+        const fw = fwField.value;
+        if (Math.abs(mw - 30) <= EPS && Math.abs(fw - 70) <= EPS) return '30-70';
+        if (Math.abs(mw - 40) <= EPS && Math.abs(fw - 60) <= EPS) return '40-60';
+        if (Math.abs(mw - 50) <= EPS && Math.abs(fw - 50) <= EPS) return '50-50';
+        return null;
+      }
+
+      function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
+      }
+
+      function computeTargetHelper(fields, weightMismatch) {
+        const { midtermWeight, midtermScore, finalWeight, finalScore, targetScore } = fields;
+
+        if (targetScore.status === 'invalid') {
+          return {
+            tone: 'warning',
+            message: 'Enter a valid target score between 0 and 100.',
+            submessage: ''
+          };
+        }
+
+        if (targetScore.status === 'empty') {
+          return {
+            tone: 'neutral',
+            message: 'Enter a target score to calculate the required Final score.',
+            submessage: ''
+          };
+        }
+
+        if (midtermWeight.status === 'invalid' || finalWeight.status === 'invalid') {
+          return {
+            tone: 'neutral',
+            message: 'Fix the weight errors above to calculate the required Final score.',
+            submessage: ''
+          };
+        }
+
+        if (midtermScore.status === 'invalid') {
+          return {
+            tone: 'neutral',
+            message: 'Fix the Midterm score to calculate the required Final score.',
+            submessage: ''
+          };
+        }
+
+        if (midtermWeight.status === 'empty' || finalWeight.status === 'empty') {
+          return {
+            tone: 'neutral',
+            message: 'Enter both Midterm and Final weights to use the helper.',
+            submessage: ''
+          };
+        }
+
+        if (midtermScore.status === 'empty') {
+          return {
+            tone: 'neutral',
+            message: 'Enter your Midterm score to see what you need on the Final.',
+            submessage: ''
+          };
+        }
+
+        const mw = midtermWeight.value;
+        const ms = midtermScore.value;
+        const fw = finalWeight.value;
+        const target = targetScore.value;
+        const earnedFromMidterm = (ms * mw) / 100;
+        const remaining = target - earnedFromMidterm;
+        const weightNote = weightMismatch ? ' Note: weights do not currently sum to 100%.' : '';
+
+        if (fw === 0) {
+          if (remaining <= EPS) {
+            return {
+              tone: 'success',
+              message: `Target already secured (${formatNumber(earnedFromMidterm)} pts from Midterm).`,
+              submessage: `Final weight is 0%, so your Final score does not affect your total.${weightNote}`
+            };
+          }
+          return {
+            tone: 'warning',
+            message: 'Cannot calculate required Final score because Final weight is 0%.',
+            submessage: `You have ${formatNumber(earnedFromMidterm)} pts toward a target of ${formatNumber(target)}. Increase Final weight above 0% to compute a needed score.${weightNote}`
+          };
+        }
+
+        const requiredFinal = remaining / (fw / 100);
+
+        if (requiredFinal <= EPS) {
+          return {
+            tone: 'success',
+            message: `Target of ${formatNumber(target)} is already secured regardless of your Final score.`,
+            submessage: `Your Midterm alone contributes ${formatNumber(earnedFromMidterm)} pts (even a 0 on the Final meets the target).${weightNote}`
+          };
+        }
+
+        if (requiredFinal > 100 + EPS) {
+          const reqStr = formatThresholdAware(requiredFinal, 100);
+          return {
+            tone: 'danger',
+            message: `Target unreachable — you would need ${reqStr} on the Final.`,
+            submessage: `Maximum possible Final score is 100 (short by ${formatThresholdAware(requiredFinal - 100, 0)} pts on the Final to reach ${formatNumber(target)}).${weightNote}`
+          };
+        }
+
+        const reqStr = formatThresholdAware(requiredFinal, 0);
+        let sub = `To reach ${formatNumber(target)} total with ${formatNumber(earnedFromMidterm)} pts already earned from Midterm.${weightNote}`;
+
+        if (finalScore.status === 'valid') {
+          const diff = finalScore.value - requiredFinal;
+          if (diff >= -EPS && diff <= EPS) {
+            sub = `Your entered Final (${formatNumber(finalScore.value)}) hits the exact target threshold.${weightNote}`;
+          } else if (diff > EPS) {
+            sub = `Your entered Final (${formatNumber(finalScore.value)}) is ${formatThresholdAware(diff, 0)} pts above what you needed.${weightNote}`;
+          } else {
+            sub = `Your entered Final (${formatNumber(finalScore.value)}) is ${formatThresholdAware(Math.abs(diff), 0)} pts below what you needed.${weightNote}`;
+          }
+        }
+
+        return {
+          tone: 'info',
+          message: `You need at least ${reqStr} on the Final.`,
+          submessage: sub
+        };
+      }
+
+      function calculateGradeState(fields) {
+        const { midtermWeight, midtermScore, finalWeight, finalScore, targetScore } = fields;
+
+        const weightsValid = midtermWeight.status === 'valid' && finalWeight.status === 'valid';
+        const weightSum = weightsValid ? midtermWeight.value + finalWeight.value : null;
+        const weightMismatch = weightsValid && Math.abs(weightSum - 100) > 1e-6;
+        const canBalance = weightMismatch && midtermWeight.value >= 0 && midtermWeight.value <= 100;
+        const balancedFinalWeight = canBalance ? roundTo(100 - midtermWeight.value, 4) : null;
+
+        const activePreset = detectActivePreset(midtermWeight, finalWeight);
+        const targetValid = targetScore.status === 'valid';
+        const targetHelper = computeTargetHelper(fields, weightMismatch);
+
+        const coreError =
+          midtermWeight.status === 'invalid' ||
+          finalWeight.status === 'invalid' ||
+          midtermScore.status === 'invalid' ||
+          finalScore.status === 'invalid';
+
+        if (coreError) {
+          return {
+            activePreset,
+            weightsValid,
+            weightSum,
+            weightMismatch,
+            canBalance,
+            balancedFinalWeight,
+            targetValid,
+            targetValue: targetValid ? targetScore.value : null,
+            kicker: 'Course Total',
+            scoreText: '—',
+            caption: 'Fix the highlighted input above to calculate your grade.',
+            progressPercent: 0,
+            progressTone: 'neutral',
+            ariaValueText: 'Calculation paused due to invalid input',
+            badgeTone: 'neutral',
+            badgeLabel: 'Invalid input',
+            breakdown: { mode: 'message', text: 'Adjust out-of-range or invalid values to view the breakdown.' },
+            targetHelper
+          };
+        }
+
+        const hasMW = midtermWeight.status === 'valid';
+        const hasFW = finalWeight.status === 'valid';
+        const hasMS = midtermScore.status === 'valid';
+        const hasFS = finalScore.status === 'valid';
+
+        // Complete total: both scores and both weights valid
+        if (hasMW && hasFW && hasMS && hasFS) {
+          const mw = midtermWeight.value;
+          const fw = finalWeight.value;
+          const ms = midtermScore.value;
+          const fs = finalScore.value;
+          const midFactor = mw / 100;
+          const finFactor = fw / 100;
+          const midContrib = ms * midFactor;
+          const finContrib = fs * finFactor;
+          const total = midContrib + finContrib;
+
+          let totalStr = formatNumber(total, 2);
+          let badgeTone = 'neutral';
+          let badgeLabel = 'Calculated';
+          let progressTone = 'progress';
+          let caption = weightMismatch
+            ? `Weighted with current sum of ${formatNumber(weightSum, 4)}%.`
+            : 'Complete weighted course total.';
+
+          if (targetValid) {
+            const target = targetScore.value;
+            const passed = total + EPS >= target;
+            totalStr = formatThresholdAware(total, target);
+
+            if (passed) {
+              const margin = total - target;
+              badgeTone = 'pass';
+              badgeLabel = 'Pass';
+              progressTone = 'pass';
+              caption = margin <= EPS
+                ? `Meets target score of ${formatNumber(target)}.`
+                : `${formatThresholdAware(margin, 0)} pts above target of ${formatNumber(target)}.`;
+            } else {
+              const deficit = target - total;
+              badgeTone = 'fail';
+              badgeLabel = 'Fail';
+              progressTone = 'fail';
+              caption = `${formatThresholdAware(deficit, 0)} pts below target of ${formatNumber(target)}.`;
+            }
+          }
+
+          return {
+            activePreset,
+            weightsValid,
+            weightSum,
+            weightMismatch,
+            canBalance,
+            balancedFinalWeight,
+            targetValid,
+            targetValue: targetValid ? targetScore.value : null,
+            kicker: 'Course Total',
+            scoreText: totalStr,
+            caption,
+            progressPercent: clamp(total, 0, 100),
+            progressTone,
+            ariaValueText: `${totalStr} out of 100`,
+            badgeTone,
+            badgeLabel,
+            breakdown: {
+              mode: 'complete',
+              midTerm: `${formatNumber(ms)} × ${formatNumber(midFactor, 4)} = ${formatNumber(midContrib)}`,
+              finTerm: `${formatNumber(fs)} × ${formatNumber(finFactor, 4)} = ${formatNumber(finContrib)}`,
+              totalTerm: totalStr
+            },
+            targetHelper
+          };
+        }
+
+        // Midterm-only preview
+        if (hasMW && hasMS && !hasFS) {
+          const mw = midtermWeight.value;
+          const ms = midtermScore.value;
+          const midFactor = mw / 100;
+          const midContrib = ms * midFactor;
+          const contribStr = formatNumber(midContrib);
+
+          return {
+            activePreset,
+            weightsValid,
+            weightSum,
+            weightMismatch,
+            canBalance,
+            balancedFinalWeight,
+            targetValid,
+            targetValue: targetValid ? targetScore.value : null,
+            kicker: 'Earned So Far',
+            scoreText: contribStr,
+            caption: `From Midterm (${formatNumber(mw)}% weight) — enter Final score for complete total.`,
+            progressPercent: clamp(midContrib, 0, 100),
+            progressTone: 'progress',
+            ariaValueText: `${contribStr} points earned so far out of 100`,
+            badgeTone: 'progress',
+            badgeLabel: 'In progress',
+            breakdown: {
+              mode: 'midterm-only',
+              midTerm: `${formatNumber(ms)} × ${formatNumber(midFactor, 4)} = ${contribStr}`
+            },
+            targetHelper
+          };
+        }
+
+        // Final-only preview
+        if (hasFW && hasFS && !hasMS) {
+          const fw = finalWeight.value;
+          const fs = finalScore.value;
+          const finFactor = fw / 100;
+          const finContrib = fs * finFactor;
+          const contribStr = formatNumber(finContrib);
+
+          return {
+            activePreset,
+            weightsValid,
+            weightSum,
+            weightMismatch,
+            canBalance,
+            balancedFinalWeight,
+            targetValid,
+            targetValue: targetValid ? targetScore.value : null,
+            kicker: 'Earned So Far',
+            scoreText: contribStr,
+            caption: `From Final (${formatNumber(fw)}% weight) — enter Midterm score for complete total.`,
+            progressPercent: clamp(finContrib, 0, 100),
+            progressTone: 'progress',
+            ariaValueText: `${contribStr} points earned so far out of 100`,
+            badgeTone: 'progress',
+            badgeLabel: 'In progress',
+            breakdown: {
+              mode: 'final-only',
+              finTerm: `${formatNumber(fs)} × ${formatNumber(finFactor, 4)} = ${contribStr}`
+            },
+            targetHelper
+          };
+        }
+
+        // Neutral empty / awaiting state
+        return {
+          activePreset,
+          weightsValid,
+          weightSum,
+          weightMismatch,
+          canBalance,
+          balancedFinalWeight,
+          targetValid,
+          targetValue: targetValid ? targetScore.value : null,
+          kicker: 'Course Total',
+          scoreText: '—',
+          caption: 'Enter your exam scores to calculate your grade.',
+          progressPercent: 0,
+          progressTone: 'neutral',
+          ariaValueText: 'No score entered yet',
+          badgeTone: 'neutral',
+          badgeLabel: 'Awaiting scores',
+          breakdown: {
+            mode: 'message',
+            text: 'Enter scores above to see the step-by-step calculation.'
+          },
+          targetHelper
+        };
+      }
+
+      /* =====================================================================
+         DOM wiring & safe rendering (textContent only, zero innerHTML)
+         ===================================================================== */
+
+      function init() {
+        const form = document.getElementById('calc-form');
+        const resetBtn = document.getElementById('reset-btn');
+        const balanceBtn = document.getElementById('balance-btn');
+        const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+
+        const inputs = {
+          midtermWeight: document.getElementById('midterm-weight'),
+          midtermScore: document.getElementById('midterm-score'),
+          finalWeight: document.getElementById('final-weight'),
+          finalScore: document.getElementById('final-score'),
+          targetScore: document.getElementById('target-score')
+        };
+
+        const errors = {
+          midtermWeight: document.getElementById('midterm-weight-error'),
+          midtermScore: document.getElementById('midterm-score-error'),
+          finalWeight: document.getElementById('final-weight-error'),
+          finalScore: document.getElementById('final-score-error'),
+          targetScore: document.getElementById('target-score-error')
+        };
+
+        const els = {
+          weightWarning: document.getElementById('weight-warning'),
+          weightWarningText: document.getElementById('weight-warning-text'),
+          resultKicker: document.getElementById('result-kicker'),
+          scoreValue: document.getElementById('score-value'),
+          resultCaption: document.getElementById('result-caption'),
+          statusBadge: document.getElementById('status-badge'),
+          progressTrack: document.getElementById('progress-track'),
+          progressFill: document.getElementById('progress-fill'),
+          targetMarker: document.getElementById('target-marker'),
+          scaleTarget: document.getElementById('scale-target'),
+          formulaLine: document.getElementById('formula-line'),
+          helperCard: document.getElementById('helper-card'),
+          helperMessage: document.getElementById('helper-message'),
+          helperSub: document.getElementById('helper-sub')
+        };
+
+        function createSpan(className, text) {
+          const span = document.createElement('span');
+          span.className = className;
+          span.textContent = text;
+          return span;
+        }
+
+        function setFieldError(inputEl, errorEl, errorMessage) {
+          if (errorMessage) {
+            inputEl.setAttribute('aria-invalid', 'true');
+            errorEl.textContent = errorMessage;
+            errorEl.hidden = false;
+          } else {
+            inputEl.removeAttribute('aria-invalid');
+            errorEl.textContent = '';
+            errorEl.hidden = true;
+          }
+        }
+
+        function renderFormula(breakdown) {
+          const container = els.formulaLine;
+          container.replaceChildren();
+
+          if (breakdown.mode === 'message') {
+            container.className = 'formula-line is-placeholder';
+            container.textContent = breakdown.text;
+            return;
+          }
+
+          container.className = 'formula-line';
+
+          if (breakdown.mode === 'complete') {
+            container.append(
+              createSpan('formula-term', breakdown.midTerm),
+              createSpan('formula-op', '+'),
+              createSpan('formula-term', breakdown.finTerm),
+              createSpan('formula-op', '='),
+              createSpan('formula-term is-total', breakdown.totalTerm)
+            );
+          } else if (breakdown.mode === 'midterm-only') {
+            container.append(
+              createSpan('formula-term', breakdown.midTerm),
+              createSpan('formula-op', '+'),
+              createSpan('formula-term is-pending', 'Final pending')
+            );
+          } else if (breakdown.mode === 'final-only') {
+            container.append(
+              createSpan('formula-term is-pending', 'Midterm pending'),
+              createSpan('formula-op', '+'),
+              createSpan('formula-term', breakdown.finTerm)
+            );
+          }
+        }
+
+        function render() {
+          const fields = {
+            midtermWeight: parseBoundedField(
+              inputs.midtermWeight.value,
+              inputs.midtermWeight.validity.badInput,
+              'Midterm weight'
+            ),
+            midtermScore: parseBoundedField(
+              inputs.midtermScore.value,
+              inputs.midtermScore.validity.badInput,
+              'Midterm score'
+            ),
+            finalWeight: parseBoundedField(
+              inputs.finalWeight.value,
+              inputs.finalWeight.validity.badInput,
+              'Final weight'
+            ),
+            finalScore: parseBoundedField(
+              inputs.finalScore.value,
+              inputs.finalScore.validity.badInput,
+              'Final score'
+            ),
+            targetScore: parseBoundedField(
+              inputs.targetScore.value,
+              inputs.targetScore.validity.badInput,
+              'target score'
+            )
+          };
+
+          // Inline field validation messages
+          setFieldError(inputs.midtermWeight, errors.midtermWeight, fields.midtermWeight.error);
+          setFieldError(inputs.midtermScore, errors.midtermScore, fields.midtermScore.error);
+          setFieldError(inputs.finalWeight, errors.finalWeight, fields.finalWeight.error);
+          setFieldError(inputs.finalScore, errors.finalScore, fields.finalScore.error);
+          setFieldError(inputs.targetScore, errors.targetScore, fields.targetScore.error);
+
+          const state = calculateGradeState(fields);
+
+          // Preset button active states
+          presetButtons.forEach((btn) => {
+            const isMatch = btn.dataset.preset === state.activePreset;
+            btn.classList.toggle('is-active', isMatch);
+            btn.setAttribute('aria-pressed', String(isMatch));
+          });
+
+          // Weight sum warning banner
+          if (state.weightMismatch) {
+            const diff = state.weightSum - 100;
+            const detail = diff > 0
+              ? `${formatNumber(diff, 4)}% over`
+              : `${formatNumber(Math.abs(diff), 4)}% short`;
+            els.weightWarningText.textContent =
+              `Weights sum to ${formatNumber(state.weightSum, 4)}% (${detail} of 100%).`;
+            balanceBtn.hidden = !state.canBalance;
+            els.weightWarning.hidden = false;
+          } else {
+            els.weightWarning.hidden = true;
+            els.weightWarningText.textContent = '';
+          }
+
+          // Result card
+          els.resultKicker.textContent = state.kicker;
+          els.scoreValue.textContent = state.scoreText;
+          els.resultCaption.textContent = state.caption;
+          els.statusBadge.dataset.tone = state.badgeTone;
+          els.statusBadge.textContent = state.badgeLabel;
+
+          // Progress bar & target marker
+          els.progressFill.style.width = `${state.progressPercent}%`;
+          els.progressFill.dataset.tone = state.progressTone;
+          if (state.scoreText === '—') {
+            els.progressTrack.removeAttribute('aria-valuenow');
+          } else {
+            els.progressTrack.setAttribute('aria-valuenow', formatNumber(state.progressPercent, 2));
+          }
+          els.progressTrack.setAttribute('aria-valuetext', state.ariaValueText);
+
+          if (state.targetValid) {
+            els.targetMarker.hidden = false;
+            els.targetMarker.style.left = `${state.targetValue}%`;
+            els.scaleTarget.textContent = `Target: ${formatNumber(state.targetValue)}`;
+          } else {
+            els.targetMarker.hidden = true;
+            els.scaleTarget.textContent = 'Target: —';
+          }
+
+          // Step-by-step formula breakdown
+          renderFormula(state.breakdown);
+
+          // Target Final Score Helper
+          els.helperCard.dataset.tone = state.targetHelper.tone;
+          els.helperMessage.textContent = state.targetHelper.message;
+          if (state.targetHelper.submessage) {
+            els.helperSub.textContent = state.targetHelper.submessage;
+            els.helperSub.hidden = false;
+          } else {
+            els.helperSub.textContent = '';
+            els.helperSub.hidden = true;
+          }
+        }
+
+        // Prevent accidental form submit on Enter
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+        });
+
+        // Update in real time on every input event
+        Object.values(inputs).forEach((input) => {
+          input.addEventListener('input', render);
+        });
+
+        // Weight preset buttons
+        presetButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            inputs.midtermWeight.value = btn.dataset.midterm;
+            inputs.finalWeight.value = btn.dataset.final;
+            render();
+          });
+        });
+
+        // Balance Final weight to 100 - Midterm weight
+        balanceBtn.addEventListener('click', () => {
+          const mwField = parseBoundedField(
+            inputs.midtermWeight.value,
+            inputs.midtermWeight.validity.badInput,
+            'Midterm weight'
+          );
+          if (mwField.status === 'valid') {
+            inputs.finalWeight.value = formatNumber(100 - mwField.value, 4);
+            render();
+            inputs.finalWeight.focus();
+          }
+        });
+
+        // Reset button clears scores and restores defaults
+        resetBtn.addEventListener('click', () => {
+          inputs.midtermWeight.value = String(DEFAULTS.midtermWeight);
+          inputs.finalWeight.value = String(DEFAULTS.finalWeight);
+          inputs.midtermScore.value = '';
+          inputs.finalScore.value = '';
+          inputs.targetScore.value = String(DEFAULTS.targetScore);
+          render();
+          inputs.midtermScore.focus();
+        });
+
+        // Initial render
+        render();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

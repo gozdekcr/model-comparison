@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Course Grade Calculator</title>
+<style>
+  :root {
+    --color-bg: #fafafa;
+    --color-primary: #004e89;
+    --color-error: #d93025;
+    --color-text: #222;
+    --radius: 6px;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  main {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: 0 3px 12px rgb(0 0 0 / 0.15);
+    max-width: 400px;
+    width: 100%;
+    padding: 1.5rem 2rem;
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .field-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    display: block;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 0.4rem 0.5rem;
+    font-size: 1rem;
+    border: 1.5px solid #999;
+    border-radius: var(--radius);
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+  }
+
+  input[type="number"]:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 4px var(--color-primary);
+  }
+
+  input[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .error-message {
+    color: var(--color-error);
+    font-size: 0.875rem;
+    margin-top: 0.15rem;
+    min-height: 1.25rem;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+  }
+
+  button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    user-select: none;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #00335a;
+    outline-offset: 2px;
+  }
+
+  button:hover {
+    background-color: #00335a;
+  }
+
+  button:disabled,
+  button[disabled] {
+    background-color: #7a9fbf;
+    cursor: default;
+  }
+
+  .result {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: var(--color-primary);
+    background: #e7f0fc;
+    border-radius: var(--radius);
+    padding: 1rem;
+    user-select: none;
+  }
+
+  .contribution {
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 400px) {
+    main {
+      padding: 1rem 1rem;
+    }
+    .field-group {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Course Grade Calculator</h1>
+  <form id="gradeForm" novalidate>
+    <div class="field-group">
+      <div>
+        <label for="midtermScore">Midterm Score (0–100)</label>
+        <input type="number" id="midtermScore" name="midtermScore" min="0" max="100" step="any" aria-describedby="midtermScoreError" />
+        <div id="midtermScoreError" class="error-message" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="midtermWeight">Midterm Weight (%)</label>
+        <input type="number" id="midtermWeight" name="midtermWeight" min="0" max="100" step="any" aria-describedby="midtermWeightError" />
+        <div id="midtermWeightError" class="error-message" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="field-group">
+      <div>
+        <label for="finalScore">Final Score (0–100)</label>
+        <input type="number" id="finalScore" name="finalScore" min="0" max="100" step="any" aria-describedby="finalScoreError" />
+        <div id="finalScoreError" class="error-message" aria-live="polite"></div>
+      </div>
+      <div>
+        <label for="finalWeight">Final Weight (%)</label>
+        <input type="number" id="finalWeight" name="finalWeight" min="0" max="100" step="any" aria-describedby="finalWeightError" />
+        <div id="finalWeightError" class="error-message" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="calculateBtn" aria-label="Calculate total grade">Calculate</button>
+      <button type="button" id="resetBtn" aria-label="Reset all inputs and results">Reset</button>
+    </div>
+  </form>
+
+  <section aria-live="polite" aria-atomic="true" id="result" class="result" hidden>
+    <!-- Calculation results appear here -->
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const form = document.getElementById('gradeForm');
+  const inputs = {
+    midtermScore: form.midtermScore,
+    midtermWeight: form.midtermWeight,
+    finalScore: form.finalScore,
+    finalWeight: form.finalWeight
+  };
+
+  const errors = {
+    midtermScore: document.getElementById('midtermScoreError'),
+    midtermWeight: document.getElementById('midtermWeightError'),
+    finalScore: document.getElementById('finalScoreError'),
+    finalWeight: document.getElementById('finalWeightError')
+  };
+
+  const calculateBtn = document.getElementById('calculateBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const resultEl = document.getElementById('result');
+
+  // Helper to clear error messages
+  function clearErrors() {
+    for (const key in errors) {
+      errors[key].textContent = '';
+      inputs[key].setAttribute('aria-invalid', 'false');
+    }
+  }
+
+  // Validate a single score input
+  function validateScore(value) {
+    if (value === '') return 'Required';
+    const num = Number(value);
+    if (isNaN(num)) return 'Must be a number';
+    if (num < 0 || num > 100) return 'Must be between 0 and 100';
+    return '';
+  }
+
+  // Validate a single weight input
+  function validateWeight(value) {
+    if (value === '') return 'Required';
+    const num = Number(value);
+    if (isNaN(num)) return 'Must be a number';
+    if (num < 0 || num > 100) return 'Must be between 0 and 100';
+    return '';
+  }
+
+  // Validate all inputs and return a boolean for overall validity
+  // Also updates error messages
+  function validateAll() {
+    clearErrors();
+    let valid = true;
+
+    let midtermScoreErr = validateScore(inputs.midtermScore.value.trim());
+    if (midtermScoreErr) {
+      errors.midtermScore.textContent = midtermScoreErr;
+      inputs.midtermScore.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+    let finalScoreErr = validateScore(inputs.finalScore.value.trim());
+    if (finalScoreErr) {
+      errors.finalScore.textContent = finalScoreErr;
+      inputs.finalScore.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+    let midtermWeightErr = validateWeight(inputs.midtermWeight.value.trim());
+    if (midtermWeightErr) {
+      errors.midtermWeight.textContent = midtermWeightErr;
+      inputs.midtermWeight.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+    let finalWeightErr = validateWeight(inputs.finalWeight.value.trim());
+    if (finalWeightErr) {
+      errors.finalWeight.textContent = finalWeightErr;
+      inputs.finalWeight.setAttribute('aria-invalid', 'true');
+      valid = false;
+    }
+
+    if (valid) {
+      // check sum of weights
+      const w1 = Number(inputs.midtermWeight.value);
+      const w2 = Number(inputs.finalWeight.value);
+      const sum = w1 + w2;
+      if (Math.abs(sum - 100) > 0.01) {
+        const msg = `Weights must sum to 100% (currently ${sum.toFixed(2)}%)`;
+        errors.midtermWeight.textContent = msg;
+        errors.finalWeight.textContent = msg;
+        inputs.midtermWeight.setAttribute('aria-invalid', 'true');
+        inputs.finalWeight.setAttribute('aria-invalid', 'true');
+        valid = false;
+      }
+    }
+
+    return valid;
+  }
+
+  // Calculate and display results
+  function showResults() {
+    const midtermScore = Number(inputs.midtermScore.value);
+    const midtermWeight = Number(inputs.midtermWeight.value);
+    const finalScore = Number(inputs.finalScore.value);
+    const finalWeight = Number(inputs.finalWeight.value);
+
+    // Calculate weighted contributions
+    const midtermContribution = midtermScore * (midtermWeight / 100);
+    const finalContribution = finalScore * (finalWeight / 100);
+    const total = midtermContribution + finalContribution;
+
+    // Format numbers to 2 decimals
+    const fmt = n => n.toFixed(2);
+
+    resultEl.innerHTML = `
+      <div class="contribution">Midterm: ${fmt(midtermScore)} × ${fmt(midtermWeight)}% = ${fmt(midtermContribution)}</div>
+      <div class="contribution">Final: ${fmt(finalScore)} × ${fmt(finalWeight)}% = ${fmt(finalContribution)}</div>
+      <hr>
+      <div><strong>Total Grade: ${fmt(total)}</strong></div>
+    `;
+    resultEl.hidden = false;
+  }
+
+  // Clear all inputs and results
+  function resetForm() {
+    form.reset();
+    clearErrors();
+    resultEl.hidden = true;
+    resultEl.textContent = '';
+  }
+
+  // On any input change, optionally auto-adjust weights or validate
+  // Here we do a simple approach: if one weight changes, adjust the other to keep 100% if valid and possible
+  function handleWeightAutoAdjust(changedInput) {
+    // Only adjust if changed input is valid number in [0,100]
+    const val = changedInput.value.trim();
+    if (val === '') return;
+    const num = Number(val);
+    if (isNaN(num) || num < 0 || num > 100) return;
+
+    // Adjust the other weight to 100 - num
+    let otherInput = null;
+    if (changedInput === inputs.midtermWeight) otherInput = inputs.finalWeight;
+    else if (changedInput === inputs.finalWeight) otherInput = inputs.midtermWeight;
+    else return;
+
+    const otherVal = 100 - num;
+    if (otherVal < 0) {
+      // Invalid scenario, do not adjust
+      return;
+    }
+    if (otherInput.value.trim() !== otherVal.toString()) {
+      // Update without triggering loop
+      otherInput.value = otherVal.toFixed(2);
+      otherInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  }
+
+  // Run validation and possibly calculation on inputs change or button press
+  function processCalculate() {
+    if (validateAll()) {
+      showResults();
+    } else {
+      resultEl.hidden = true;
+      resultEl.textContent = '';
+    }
+  }
+
+  // Event listeners
+  calculateBtn.addEventListener('click', () => {
+    processCalculate();
+    calculateBtn.focus();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    resetForm();
+    inputs.midtermScore.focus();
+  });
+
+  // Validate as user types and update result dynamically
+  // We use debounce to avoid too many calculations
+  let debounceTimer = null;
+  form.addEventListener('input', (event) => {
+    const target = event.target;
+    if (target === inputs.midtermWeight || target === inputs.finalWeight) {
+      handleWeightAutoAdjust(target);
+    }
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      processCalculate();
+    }, 300);
+  });
+
+  // Initialize with empty reset
+  resetForm();
+})();
+</script>
+</body>
+</html>

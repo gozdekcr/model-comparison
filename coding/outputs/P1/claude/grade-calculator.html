@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Course Grade Calculator</title>
+<style>
+  :root {
+    --bg: #f3f4f7; --card: #ffffff; --text: #171a1f; --muted: #535b66;
+    --border: #d9dde3; --field: #767f8c; --accent: #2747c4; --on-accent: #ffffff;
+    --track: #e4e7ec;
+    --ok: #0d5f33; --ok-bg: #ddf3e6;
+    --bad: #a11a1a; --bad-bg: #fde5e5;
+    --warn: #6e4600; --warn-bg: #fff0cc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #191c22; --text: #eef0f4; --muted: #adb5c2;
+      --border: #323844; --field: #737d8d; --accent: #a3b6ff; --on-accent: #0f1634;
+      --track: #2b303a;
+      --ok: #85e5ae; --ok-bg: #12351f;
+      --bad: #ffaeae; --bad-bg: #401719;
+      --warn: #ffd781; --warn-bg: #3b2c07;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; padding: 24px 12px; background: var(--bg); color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 520px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 16px; }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px; margin-bottom: 14px;
+  }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+  legend { font-weight: 600; padding: 0; margin-bottom: 6px; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  label { display: block; font-size: .875rem; color: var(--muted); margin-bottom: 4px; }
+  input {
+    width: 100%; padding: 10px 12px; font: inherit; color: var(--text);
+    background: var(--card); border: 1px solid var(--field); border-radius: 8px;
+  }
+  input, .num { font-variant-numeric: tabular-nums; }
+  input[aria-invalid="true"] { border-color: var(--bad); border-width: 2px; }
+  .error { color: var(--bad); font-size: .8125rem; margin: 4px 0 0; }
+  button {
+    font: inherit; font-size: .875rem; padding: 8px 14px; cursor: pointer;
+    color: var(--text); background: transparent;
+    border: 1px solid var(--field); border-radius: 8px;
+  }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .toolbar .reset { margin-left: auto; }
+  .warning {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--warn-bg); color: var(--warn);
+    border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: .875rem;
+  }
+  .warning button { color: inherit; border-color: currentColor; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .head h2 { margin: 0; }
+  .badge { font-size: .8125rem; font-weight: 600; padding: 3px 10px; border-radius: 99px; background: var(--track); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .total { font-size: 3rem; font-weight: 700; line-height: 1.1; margin: 12px 0 10px; }
+  .total small { font-size: 1rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .bar { height: 10px; background: var(--track); border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+  .steps { list-style: none; padding: 0; margin: 0; }
+  .steps li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 4px 0; }
+  .steps li.sum { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 8px; font-weight: 700; }
+  .steps span:first-child { color: var(--muted); }
+  .helper { margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--track); }
+  .helper.ok { background: var(--ok-bg); color: var(--ok); }
+  .helper.bad { background: var(--bad-bg); color: var(--bad); }
+  .divider { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+  @media (max-width: 420px) {
+    .row label { display: flex; align-items: flex-end; min-height: 3em; }
+    .toolbar { gap: 6px; }
+    .toolbar button { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Course Grade Calculator</h1>
+
+  <form class="card" id="form" novalidate autocomplete="off">
+    <div class="toolbar" role="group" aria-label="Weight presets (midterm / final)">
+      <button type="button" data-preset="30" aria-pressed="false">30/70</button>
+      <button type="button" data-preset="40" aria-pressed="true">40/60</button>
+      <button type="button" data-preset="50" aria-pressed="false">50/50</button>
+      <button type="button" class="reset" id="reset">Reset</button>
+    </div>
+
+    <fieldset>
+      <legend>Midterm</legend>
+      <div class="row">
+        <div>
+          <label for="mw">Midterm Weight (%)</label>
+          <input id="mw" type="number" min="0" max="100" step="any" inputmode="decimal" value="40" aria-describedby="mw-error">
+          <p class="error" id="mw-error" hidden></p>
+        </div>
+        <div>
+          <label for="ms">Midterm Score (0–100)</label>
+          <input id="ms" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="—" aria-describedby="ms-error">
+          <p class="error" id="ms-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Final</legend>
+      <div class="row">
+        <div>
+          <label for="fw">Final Weight (%)</label>
+          <input id="fw" type="number" min="0" max="100" step="any" inputmode="decimal" value="60" aria-describedby="fw-error">
+          <p class="error" id="fw-error" hidden></p>
+        </div>
+        <div>
+          <label for="fs">Final Score (0–100)</label>
+          <input id="fs" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="—" aria-describedby="fs-error">
+          <p class="error" id="fs-error" hidden></p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="warning" id="warning" role="status" hidden>
+      <span class="num" id="warning-text"></span>
+      <button type="button" id="balance">Balance to 100%</button>
+    </div>
+
+    <div>
+      <label for="target">Target / Passing Total Score</label>
+      <input id="target" type="number" min="0" max="100" step="any" inputmode="decimal" value="60" aria-describedby="target-error">
+      <p class="error" id="target-error" hidden></p>
+    </div>
+  </form>
+
+  <section class="card" aria-live="polite" aria-label="Results">
+    <div class="head">
+      <h2 id="total-title">Course total</h2>
+      <span class="badge" id="badge">Waiting for scores</span>
+    </div>
+    <p class="total num"><span id="total">—</span><small>/ 100</small></p>
+    <div class="bar" id="bar" role="progressbar" aria-label="Course total" aria-valuemin="0" aria-valuemax="100">
+      <div class="fill" id="fill"></div>
+    </div>
+
+    <hr class="divider">
+    <h2>Step by step</h2>
+    <p id="empty">Enter a score to see the calculation.</p>
+    <ul class="steps num" id="steps"></ul>
+
+    <hr class="divider">
+    <h2>Final score needed</h2>
+    <p class="helper num" id="helper"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var EPS = 1e-9;
+  var DEFAULTS = { mw: "40", fw: "60" };
+
+  /* ---------- Pure functions (no DOM access) ---------- */
+
+  // status: "empty" | "invalid" | "range" | "ok"
+  function parseField(raw, badInput) {
+    if (badInput) return { status: "invalid", value: null };
+    if (raw.trim() === "") return { status: "empty", value: null };
+    var n = Number(raw);
+    if (!Number.isFinite(n)) return { status: "invalid", value: null };
+    return { status: n < 0 || n > 100 ? "range" : "ok", value: n };
+  }
+
+  // Returns null unless both parts are known.
+  function contribution(score, weight) {
+    return score === null || weight === null ? null : score * weight / 100;
+  }
+
+  function requiredFinal(mw, ms, fw, target) {
+    if (mw === null || ms === null || fw === null || target === null) return { type: "incomplete" };
+    var earned = contribution(ms, mw);
+    var gap = target - earned;
+    if (fw === 0) return gap <= EPS ? { type: "secured" } : { type: "zeroWeight", gap: gap };
+    var needed = gap / (fw / 100);
+    if (needed <= EPS) return { type: "secured" };
+    if (needed > 100 + EPS) return { type: "unreachable", needed: needed };
+    return { type: "needed", needed: needed };
+  }
+
+  // At most 2 decimals, no trailing zeros.
+  function format(n) {
+    return String(Number(n.toFixed(2)));
+  }
+
+  // Rounds up, so the displayed score is always enough to reach the target.
+  function formatUp(n) {
+    return format(Math.ceil(n * 100 - 1e-7) / 100);
+  }
+
+  // Never rounds a failing total up to the target (59.999 must not read as 60).
+  function formatTotal(total, target) {
+    if (target !== null && total < target - EPS && Number(total.toFixed(2)) >= target) {
+      return format(Math.floor(total * 100) / 100);
+    }
+    return format(total);
+  }
+
+  // 40 -> "0.40", 33.5 -> "0.335"
+  function factor(weight) {
+    var f = Number((weight / 100).toFixed(6));
+    var decimals = (String(f).split(".")[1] || "").length;
+    return decimals < 2 || String(f).indexOf("e") !== -1 ? f.toFixed(2) : String(f);
+  }
+
+  function equalsShown(n) {
+    return Math.abs(n - Number(n.toFixed(2))) < EPS ? "= " : "≈ ";
+  }
+
+  /* ---------- DOM ---------- */
+
+  function $(id) { return document.getElementById(id); }
+
+  var ids = ["mw", "ms", "fw", "fs", "target"];
+  var inputs = {};
+  ids.forEach(function (id) { inputs[id] = $(id); });
+  var presets = Array.prototype.slice.call(document.querySelectorAll("[data-preset]"));
+
+  function setText(el, text) {
+    if (el.textContent !== text) el.textContent = text;
+  }
+
+  function readFields() {
+    var fields = {};
+    ids.forEach(function (id) {
+      fields[id] = parseField(inputs[id].value, inputs[id].validity.badInput);
+    });
+    return fields;
+  }
+
+  function renderErrors(fields) {
+    ids.forEach(function (id) {
+      var status = fields[id].status;
+      var message = status === "invalid" ? "Enter a valid number."
+        : status === "range" ? "Must be between 0 and 100." : "";
+      var el = $(id + "-error");
+      setText(el, message);
+      el.hidden = !message;
+      inputs[id].setAttribute("aria-invalid", String(Boolean(message)));
+    });
+  }
+
+  // Returns true when both weights are numbers that do not add up to 100.
+  function renderWeights(fields) {
+    var mw = fields.mw.value;
+    var fw = fields.fw.value;
+    var off = mw !== null && fw !== null && Math.abs(mw + fw - 100) > EPS;
+    $("warning").hidden = !off;
+    if (off) {
+      var sum = Number((mw + fw).toFixed(6));
+      setText($("warning-text"), "Weights add up to " + sum + "%, not 100%.");
+      $("balance").hidden = fields.mw.status !== "ok";
+    }
+    presets.forEach(function (button) {
+      var p = Number(button.dataset.preset);
+      button.setAttribute("aria-pressed", String(mw === p && fw === 100 - p));
+    });
+    return off;
+  }
+
+  function renderResult(v, weightsOff) {
+    var mid = contribution(v.ms, v.mw);
+    var fin = contribution(v.fs, v.fw);
+    var total = null;
+    var title = "Course total";
+    var partial = false;
+
+    if (mid !== null && fin !== null) {
+      total = mid + fin;
+    } else if (mid !== null && inputs.fs.value === "" && !inputs.fs.validity.badInput) {
+      total = mid;
+      title = "Points earned so far";
+      partial = true;
+    }
+
+    var badge = "Waiting for scores";
+    var tone = "";
+    if (total !== null) {
+      if (weightsOff) { badge = "Check weights"; tone = "warn"; }
+      else if (v.target === null) { badge = "No target set"; }
+      else if (total >= v.target - EPS) { badge = partial ? "Target secured" : "Pass"; tone = "ok"; }
+      else if (partial) { badge = "Awaiting final"; }
+      else { badge = "Fail"; tone = "bad"; }
+    }
+
+    setText($("total-title"), title);
+    setText($("badge"), badge);
+    $("badge").className = "badge " + tone;
+    setText($("total"), total === null ? "—" : formatTotal(total, v.target));
+
+    var width = total === null ? 0 : Math.min(100, Math.max(0, total));
+    $("fill").style.width = width + "%";
+    if (total === null) {
+      $("bar").removeAttribute("aria-valuenow");
+      $("bar").setAttribute("aria-valuetext", "No result yet");
+    } else {
+      $("bar").setAttribute("aria-valuenow", format(width));
+      $("bar").removeAttribute("aria-valuetext");
+    }
+
+    renderSteps(v, mid, fin, total, partial);
+  }
+
+  function addStep(list, label, text, className) {
+    var li = document.createElement("li");
+    var a = document.createElement("span");
+    var b = document.createElement("span");
+    a.textContent = label;
+    b.textContent = text;
+    if (className) li.className = className;
+    li.append(a, b);
+    list.appendChild(li);
+  }
+
+  function renderSteps(v, mid, fin, total, partial) {
+    var list = $("steps");
+    list.textContent = "";
+    if (mid !== null) addStep(list, "Midterm", format(v.ms) + " × " + factor(v.mw) + " " + equalsShown(mid) + format(mid));
+    if (fin !== null) addStep(list, "Final", format(v.fs) + " × " + factor(v.fw) + " " + equalsShown(fin) + format(fin));
+    if (total !== null) {
+      var sum = partial ? format(total) : format(mid) + " + " + format(fin) + " " + equalsShown(total) + formatTotal(total, v.target);
+      addStep(list, partial ? "Earned so far" : "Total", sum, "sum");
+    }
+    $("empty").hidden = mid !== null || fin !== null;
+  }
+
+  function renderHelper(v, weightsOff) {
+    var r = requiredFinal(v.mw, v.ms, v.fw, v.target);
+    var text;
+    var tone = "";
+    switch (r.type) {
+      case "needed":
+        text = "You need " + formatUp(r.needed) + " on the final to reach " + format(v.target) + ".";
+        break;
+      case "unreachable":
+        text = "Target unreachable: you would need " + formatUp(r.needed) + " on the final, above the maximum of 100.";
+        tone = "bad";
+        break;
+      case "secured":
+        text = "Target already secured, regardless of your final score.";
+        tone = "ok";
+        break;
+      case "zeroWeight":
+        text = "The final has 0% weight, so it cannot change your total. You are " + formatUp(r.gap) + " points short of the target.";
+        tone = "bad";
+        break;
+      default:
+        text = "Enter valid weights, a midterm score and a target to see this.";
+    }
+    if (weightsOff && r.type !== "incomplete") text += " (Weights do not add up to 100%.)";
+    setText($("helper"), text);
+    $("helper").className = "helper num " + tone;
+  }
+
+  function update() {
+    var fields = readFields();
+    // Only in-range values take part in calculations.
+    var v = {};
+    ids.forEach(function (id) {
+      v[id] = fields[id].status === "ok" ? fields[id].value : null;
+    });
+    renderErrors(fields);
+    var weightsOff = renderWeights(fields);
+    renderResult(v, weightsOff);
+    renderHelper(v, weightsOff);
+  }
+
+  /* ---------- Events ---------- */
+
+  $("form").addEventListener("input", update);
+  $("form").addEventListener("change", update);
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  presets.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var p = Number(button.dataset.preset);
+      inputs.mw.value = String(p);
+      inputs.fw.value = String(100 - p);
+      update();
+    });
+  });
+
+  $("balance").addEventListener("click", function () {
+    var mw = parseField(inputs.mw.value, inputs.mw.validity.badInput);
+    if (mw.status !== "ok") return;
+    inputs.fw.value = String(Number((100 - mw.value).toFixed(6)));
+    update();
+    inputs.fw.focus(); // the button is now hidden, so keep keyboard focus nearby
+  });
+
+  $("reset").addEventListener("click", function () {
+    inputs.ms.value = "";
+    inputs.fs.value = "";
+    inputs.mw.value = DEFAULTS.mw;
+    inputs.fw.value = DEFAULTS.fw;
+    update();
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

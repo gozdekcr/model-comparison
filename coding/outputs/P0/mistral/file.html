@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Grade Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 400px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f7f7f7;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #ccc;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #aaa;
+      border-radius: 4px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      font-size: 16px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 25px;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      color: #222;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Course Grade Calculator</h1>
+
+  <label for="midtermPercent">Midterm Weight (%)</label>
+  <input type="number" id="midtermPercent" min="0" max="100" step="0.1" placeholder="e.g. 40" />
+
+  <label for="midtermScore">Midterm Score (%)</label>
+  <input type="number" id="midtermScore" min="0" max="100" step="0.1" placeholder="e.g. 75" />
+
+  <label for="finalPercent">Final Weight (%)</label>
+  <input type="number" id="finalPercent" min="0" max="100" step="0.1" placeholder="e.g. 60" />
+
+  <label for="finalScore">Final Score (%)</label>
+  <input type="number" id="finalScore" min="0" max="100" step="0.1" placeholder="e.g. 85" />
+
+  <button onclick="calculateGrade()">Calculate Grade</button>
+
+  <div class="error" id="errorMsg"></div>
+  <div class="result" id="result"></div>
+
+  <script>
+    function calculateGrade() {
+      const midtermPercent = parseFloat(document.getElementById('midtermPercent').value);
+      const midtermScore = parseFloat(document.getElementById('midtermScore').value);
+      const finalPercent = parseFloat(document.getElementById('finalPercent').value);
+      const finalScore = parseFloat(document.getElementById('finalScore').value);
+      const errorMsg = document.getElementById('errorMsg');
+      const result = document.getElementById('result');
+
+      errorMsg.textContent = '';
+      result.textContent = '';
+
+      // Validate inputs
+      if (
+        isNaN(midtermPercent) || isNaN(midtermScore) ||
+        isNaN(finalPercent) || isNaN(finalScore)
+      ) {
+        errorMsg.textContent = 'Please enter all values.';
+        return;
+      }
+      if (
+        midtermPercent < 0 || midtermPercent > 100 ||
+        midtermScore < 0 || midtermScore > 100 ||
+        finalPercent < 0 || finalPercent > 100 ||
+        finalScore < 0 || finalScore > 100
+      ) {
+        errorMsg.textContent = 'Values must be between 0 and 100.';
+        return;
+      }
+      if (midtermPercent + finalPercent !== 100) {
+        errorMsg.textContent = 'The sum of midterm and final weights must be 100%.';
+        return;
+      }
+
+      // Calculate total grade
+      const totalGrade = (midtermPercent / 100) * midtermScore + (finalPercent / 100) * finalScore;
+
+      result.textContent = `Your total course grade is: ${totalGrade.toFixed(2)}%`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Grade Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(145deg, #f5f7fa 0%, #e9edf5 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .calculator-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 4px 18px 0 rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 620px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h1::before {
+            content: "📊";
+            font-size: 2rem;
+            font-weight: normal;
+        }
+
+        .subhead {
+            color: #475569;
+            font-size: 1rem;
+            margin-top: -0.2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid #6366f1;
+            padding-left: 1rem;
+            font-weight: 400;
+        }
+
+        .grade-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .component-row {
+            background: #ffffffd9;
+            border-radius: 1.8rem;
+            padding: 1.5rem 1.8rem;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 6px 14px rgba(99, 102, 241, 0.08);
+            border: 1px solid #e2e8f0;
+            transition: box-shadow 0.2s;
+        }
+
+        .component-row:hover {
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02), 0 12px 22px rgba(99, 102, 241, 0.12);
+        }
+
+        .component-header {
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: -0.01em;
+        }
+
+        .component-header span {
+            background: #eef2ff;
+            color: #4f46e5;
+            border-radius: 100px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #c7d2fe;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.2rem 1.8rem;
+        }
+
+        .input-field {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex: 1 1 200px;
+        }
+
+        .input-field label {
+            font-weight: 500;
+            color: #334155;
+            min-width: 70px;
+            font-size: 0.98rem;
+        }
+
+        .input-field input {
+            width: 100%;
+            max-width: 140px;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 1.2rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #0f172a;
+            background: white;
+            transition: border 0.15s, box-shadow 0.15s;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            text-align: right;
+            appearance: textfield;
+            -moz-appearance: textfield;
+        }
+
+        .input-field input::-webkit-outer-spin-button,
+        .input-field input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .input-field input:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+        }
+
+        .input-field input.error {
+            border-color: #ef4444;
+            background: #fff5f5;
+        }
+
+        .weight-symbol {
+            font-weight: 600;
+            color: #64748b;
+            margin-left: 0.3rem;
+            font-size: 1rem;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: flex-end;
+            align-items: baseline;
+            gap: 0.8rem;
+            margin-top: 0.2rem;
+            margin-bottom: 1.8rem;
+            padding-right: 0.5rem;
+        }
+
+        .total-label {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .total-weight-badge {
+            background: #e2e8f0;
+            border-radius: 100px;
+            padding: 0.25rem 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .result-panel {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 12px 30px -10px rgba(79, 70, 229, 0.25);
+            border: 1px solid #e0e7ff;
+            margin-bottom: 1rem;
+        }
+
+        .grade-label {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .grade-value {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #4f46e5;
+            letter-spacing: -0.02em;
+            transition: color 0.2s;
+        }
+
+        .grade-value span {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-left: 0.2rem;
+        }
+
+        .letter-badge {
+            background: #4f46e5;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8rem;
+            border-radius: 1.8rem;
+            padding: 0.3rem 1.2rem;
+            line-height: 1.3;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+            transition: background 0.2s;
+        }
+
+        .error-message {
+            color: #b91c1c;
+            background: #fee2e2;
+            border-radius: 1rem;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 0.5rem;
+            border-left: 4px solid #dc2626;
+        }
+
+        .reset-btn {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            color: #475569;
+            font-weight: 600;
+            padding: 0.7rem 1.8rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        .reset-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            color: #1e293b;
+        }
+
+        .reset-btn:active {
+            transform: scale(0.97);
+        }
+
+        .footer-note {
+            text-align: right;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-top: 1.2rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 1rem;
+        }
+
+        @media (max-width: 520px) {
+            .calculator-card {
+                padding: 1.5rem 1.2rem;
+            }
+            .component-row {
+                padding: 1.2rem;
+            }
+            .input-field {
+                flex: 1 1 100%;
+            }
+            .input-field input {
+                max-width: none;
+            }
+            .result-panel {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .grade-value {
+                font-size: 2.6rem;
+            }
+            .letter-badge {
+                font-size: 1.5rem;
+                align-self: flex-end;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator-card">
+        <h1>Grade Compass</h1>
+        <div class="subhead">Midterm & final weighted average</div>
+
+        <!-- Midterm row -->
+        <div class="grade-grid">
+            <div class="component-row">
+                <div class="component-header">
+                    📝 Midterm <span>weight %</span>
+                </div>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="midtermScore">Score</label>
+                        <input type="number" id="midtermScore" placeholder="0–100" min="0" max="100" step="0.1" value="85">
+                        <span class="weight-symbol">%</span>
+                    </div>
+                    <div class="input-field">
+                        <label for="midtermWeight">Weight</label>
+                        <input type="number" id="midtermWeight" placeholder="%" min="0" max="100" step="0.1" value="40">
+                        <span class="weight-symbol">%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final row -->
+            <div class="component-row">
+                <div class="component-header">
+                    🎓 Final <span>weight %</span>
+                </div>
+                <div class="input-group">
+                    <div class="input-field">
+                        <label for="finalScore">Score</label>
+                        <input type="number" id="finalScore" placeholder="0–100" min="0" max="100" step="0.1" value="92">
+                        <span class="weight-symbol">%</span>
+                    </div>
+                    <div class="input-field">
+                        <label for="finalWeight">Weight</label>
+                        <input type="number" id="finalWeight" placeholder="%" min="0" max="100" step="0.1" value="60">
+                        <span class="weight-symbol">%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weight sum indicator -->
+        <div class="total-row">
+            <span class="total-label">Total weight</span>
+            <span class="total-weight-badge" id="totalWeightDisplay">100%</span>
+        </div>
+
+        <!-- Result area -->
+        <div class="result-panel">
+            <div class="grade-label">
+                📈 Final grade
+                <span class="grade-value" id="gradeValue">88.8<span>%</span></span>
+            </div>
+            <div class="letter-badge" id="letterBadge">B+</div>
+        </div>
+
+        <!-- Error / feedback -->
+        <div id="errorContainer" style="min-height: 2.5rem;">
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+        </div>
+
+        <button class="reset-btn" id="resetButton">
+            <span>↻</span> Reset to default
+        </button>
+        <div class="footer-note">
+            ⚡ grades update live · weights must total 100%
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // DOM references
+            const midtermScoreInput = document.getElementById('midtermScore');
+            const midtermWeightInput = document.getElementById('midtermWeight');
+            const finalScoreInput = document.getElementById('finalScore');
+            const finalWeightInput = document.getElementById('finalWeight');
+            const totalWeightDisplay = document.getElementById('totalWeightDisplay');
+            const gradeValueSpan = document.getElementById('gradeValue');
+            const letterBadge = document.getElementById('letterBadge');
+            const errorMessageDiv = document.getElementById('errorMessage');
+            const resetButton = document.getElementById('resetButton');
+
+            // All input elements
+            const allInputs = [midtermScoreInput, midtermWeightInput, finalScoreInput, finalWeightInput];
+
+            // Helper: parse input value as float, returns NaN if empty/invalid
+            function parseInputValue(inputElement) {
+                const raw = inputElement.value.trim();
+                if (raw === '') return NaN;
+                const num = parseFloat(raw);
+                return isNaN(num) ? NaN : num;
+            }
+
+            // Helper: show or hide error message
+            function setError(message) {
+                if (message) {
+                    errorMessageDiv.textContent = message;
+                    errorMessageDiv.style.display = 'block';
+                } else {
+                    errorMessageDiv.textContent = '';
+                    errorMessageDiv.style.display = 'none';
+                }
+            }
+
+            // Helper: remove error highlighting from inputs
+            function clearInputErrors() {
+                allInputs.forEach(inp => inp.classList.remove('error'));
+            }
+
+            // Helper: get letter grade from numeric grade (0-100 scale)
+            function getLetterGrade(grade) {
+                if (grade >= 97) return 'A+';
+                if (grade >= 93) return 'A';
+                if (grade >= 90) return 'A-';
+                if (grade >= 87) return 'B+';
+                if (grade >= 83) return 'B';
+                if (grade >= 80) return 'B-';
+                if (grade >= 77) return 'C+';
+                if (grade >= 73) return 'C';
+                if (grade >= 70) return 'C-';
+                if (grade >= 67) return 'D+';
+                if (grade >= 63) return 'D';
+                if (grade >= 60) return 'D-';
+                return 'F';
+            }
+
+            // Core function: validate, compute, update UI
+            function updateGrade() {
+                // Clear previous errors
+                clearInputErrors();
+                setError('');
+
+                // Parse values
+                const midtermScore = parseInputValue(midtermScoreInput);
+                const midtermWeight = parseInputValue(midtermWeightInput);
+                const finalScore = parseInputValue(finalScoreInput);
+                const finalWeight = parseInputValue(finalWeightInput);
+
+                // Check if any value is NaN (empty field or non-numeric)
+                const values = [
+                    { val: midtermScore, input: midtermScoreInput, name: 'midterm score' },
+                    { val: midtermWeight, input: midtermWeightInput, name: 'midterm weight' },
+                    { val: finalScore, input: finalScoreInput, name: 'final score' },
+                    { val: finalWeight, input: finalWeightInput, name: 'final weight' }
+                ];
+
+                let hasInvalid = false;
+                let errorMessages = [];
+
+                for (let v of values) {
+                    if (isNaN(v.val)) {
+                        v.input.classList.add('error');
+                        errorMessages.push(`${v.name} is missing or invalid`);
+                        hasInvalid = true;
+                    }
+                }
+
+                // If any field is empty or invalid, show error and stop further validation
+                if (hasInvalid) {
+                    setError(errorMessages.join(' · '));
+                    // Reset total weight display to "—"
+                    totalWeightDisplay.textContent = '—%';
+                    // Optionally show placeholder grade
+                    gradeValueSpan.innerHTML = '—<span>%</span>';
+                    letterBadge.textContent = '?';
+                    return;
+                }
+
+                // Validate ranges: scores between 0–100, weights between 0–100
+                const rangeErrors = [];
+                if (midtermScore < 0 || midtermScore > 100) {
+                    midtermScoreInput.classList.add('error');
+                    rangeErrors.push('midterm score must be 0–100');
+                }
+                if (finalScore < 0 || finalScore > 100) {
+                    finalScoreInput.classList.add('error');
+                    rangeErrors.push('final score must be 0–100');
+                }
+                if (midtermWeight < 0 || midtermWeight > 100) {
+                    midtermWeightInput.classList.add('error');
+                    rangeErrors.push('midterm weight must be 0–100');
+                }
+                if (finalWeight < 0 || finalWeight > 100) {
+                    finalWeightInput.classList.add('error');
+                    rangeErrors.push('final weight must be 0–100');
+                }
+
+                if (rangeErrors.length > 0) {
+                    setError(rangeErrors.join(' · '));
+                    // Still show the weight total for reference
+                    const totalW = (isNaN(midtermWeight) ? 0 : midtermWeight) + (isNaN(finalWeight) ? 0 : finalWeight);
+                    totalWeightDisplay.textContent = totalW + '%';
+                    // Clear grade display
+                    gradeValueSpan.innerHTML = '—<span>%</span>';
+                    letterBadge.textContent = '?';
+                    return;
+                }
+
+                // Compute total weight
+                const totalWeight = midtermWeight + finalWeight;
+                totalWeightDisplay.textContent = totalWeight + '%';
+
+                // Validate that weights sum to exactly 100 (allow floating point tolerance)
+                const weightSumTolerance = 0.01;
+                if (Math.abs(totalWeight - 100) > weightSumTolerance) {
+                    setError(`Weights must total 100% (currently ${totalWeight.toFixed(1)}%)`);
+                    // Highlight both weight inputs as warning (but not error style—use error class for simplicity)
+                    midtermWeightInput.classList.add('error');
+                    finalWeightInput.classList.add('error');
+                    // Still compute the grade? Most grade calculators show partial, but we'll show '—' for clarity.
+                    gradeValueSpan.innerHTML = '—<span>%</span>';
+                    letterBadge.textContent = '?';
+                    return;
+                }
+
+                // At this point everything is valid (weights sum to 100)
+                // Compute weighted average: (score * weight)/100, sum
+                const weightedMidterm = (midtermScore * midtermWeight) / 100;
+                const weightedFinal = (finalScore * finalWeight) / 100;
+                const totalGrade = weightedMidterm + weightedFinal;
+
+                // Round to two decimals for display
+                const roundedGrade = Math.round(totalGrade * 100) / 100;
+
+                // Update grade value display
+                gradeValueSpan.innerHTML = `${roundedGrade.toFixed(1)}<span>%</span>`;
+
+                // Get letter grade and update
+                const letter = getLetterGrade(roundedGrade);
+                letterBadge.textContent = letter;
+
+                // Optional: color adjustments for letter badge (optional)
+                // if letter starts with 'A' -> greenish, 'B'->blue, etc. We'll keep simple but could add classes.
+                // For now keep consistent style.
+            }
+
+            // Reset function: set default values and trigger update
+            function resetToDefaults() {
+                midtermScoreInput.value = '85';
+                midtermWeightInput.value = '40';
+                finalScoreInput.value = '92';
+                finalWeightInput.value = '60';
+                // Clear errors and update
+                clearInputErrors();
+                setError('');
+                updateGrade();
+            }
+
+            // Event listeners: attach to all inputs
+            allInputs.forEach(input => {
+                input.addEventListener('input', updateGrade);
+                // Also handle paste, blur etc. 'input' covers most cases
+                // For better UX, also listen to change (though input fires anyway)
+            });
+
+            // Reset button event
+            resetButton.addEventListener('click', resetToDefaults);
+
+            // Initial calculation on page load
+            window.addEventListener('load', function() {
+                // Ensure defaults are set (already are via HTML, but for safety)
+                // Also if page loaded with values, call update.
+                updateGrade();
+            });
+
+            // Additional: if user clears an input, we want to show error immediately (already handled by input event)
+            // Also ensure that pressing Enter doesn't cause any form submit (there's no form)
+        })();
+    </script>
+</body>
+</html>

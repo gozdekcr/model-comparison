@@ -23,8 +23,8 @@ Build a single-page web tool (one HTML file) that calculates the total course gr
 |----|---------------------------------------------|------------------------------|----------------------|
 | P0 | Baseline (zero-shot, one sentence)          | Written by hand              | `../outputs/P0/`     |
 | P1 | "Write the best prompt for it"              | Gemini Helium (High)         | `../outputs/P1/`     |
-| P2 | Clarifying questions first (5 questions)    | Gemini Hydrogen (High)       | `../outputs/P2/`     |
-| P3 | Structured (role, context, constraints, output format, checklist) | Gemini Hydrogen (High) | `../outputs/P3/` |
+| P2 | Clarifying questions first (5 questions)    | Gemini Helium (High)       | `../outputs/P2/`     |
+| P3 | Structured (role, context, constraints, output format, checklist) | Gemini Helium (Low) | `../outputs/P3/` |
 
 ---
 

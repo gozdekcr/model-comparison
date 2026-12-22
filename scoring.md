@@ -25,6 +25,8 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 - Per-output score = average of C1–C5
 - Blind review: No (model names were visible while scoring)
 
+**Small blind test:** I ranked the four Product P3 outputs again without seeing the model names. Claude was still first. Mistral moved from last to second, and Gemini dropped from second to the bottom two. This suggests that knowing the model names affected some of my scores. I had read the outputs before and tested only one prompt, so this is a hint, not proof. The scores below were not changed.
+
 ---
 
 ## Coding — Single-page course grade calculator (HTML)

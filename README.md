@@ -54,7 +54,7 @@ Each output gets 1–5 points on five criteria, and its score is the average:
 4. Errors
 5. Fixes needed before use
 
-All scores and notes are in [scoring.md](scoring.md).
+All scores and notes are in [scoring.md](scoring.md). How they compare with public benchmarks is in [benchmark.md](benchmark.md).
 
 ## Repository structure
 
@@ -68,7 +68,8 @@ model-comparison/
 ├── visual/      same layout, with image models
 ├── product/     same layout
 ├── project/     same layout
-└── scoring.md
+├── scoring.md
+└── benchmark.md
 ```
 
 To try a coding output, download its HTML file and open it in a browser.

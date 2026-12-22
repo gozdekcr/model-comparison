@@ -23,7 +23,7 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 - Scale: 1 (poor) – 5 (excellent)
 - Per-output score = average of C1–C5
-- Blind review: 
+- Blind review: No (model names were visible while scoring)
 
 ---
 
@@ -33,36 +33,36 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | /5 | /5 | /5 | /5 |  |  |  |
-| Gemini Helium | /5 | /5 | /5 | /5 |  |  |  |
-| ChatGPT | /5 | /5 | /5 | /5 |  |  |  |
-| DeepSeek | /5 | /5 | /5 | /5 |  |  |  |
-| Mistral | /5 | /5 | /5 | /5 |  |  |  |
+| Claude Sonnet 5.5 | 4.4/5 | 4.8/5 | 5.0/5 | 5.0/5 |  |  |  |
+| Gemini Hydrogen | 3.8/5 | 4.8/5 | 5.0/5 | 4.8/5 |  |  |  |
+| ChatGPT | 4.2/5 | 4.6/5 | 5.0/5 | 4.6/5 |  |  |  |
+| DeepSeek | 3.8/5 | 1.8/5 | 5.0/5 | 4.6/5 |  |  |  |
+| Mistral | 3.8/5 | 4.2/5 | 4.2/5 | 4.6/5 |  |  |  |
 
 ### Detailed scores
 
 | Model | Prompt | C1 | C2 | C3 | C4 | C5 | Avg | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | P0 | 5 | 5 | 4 | 5 | 3 |  |  |
-| Claude Sonnet 5.5 | P1 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P2 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P3 |  |  |  |  |  |  |  |
-| Gemini Helium | P0 | 5 | 5 | 2 | 5 | 2 |  |  |
-| Gemini Helium | P1 |  |  |  |  |  |  |  |
-| Gemini Helium | P2 |  |  |  |  |  |  |  |
-| Gemini Helium | P3 |  |  |  |  |  |  |  |
-| ChatGPT | P0 | 5 | 5 | 3 | 5 | 3 |  |  |
-| ChatGPT | P1 |  |  |  |  |  |  |  |
-| ChatGPT | P2 |  |  |  |  |  |  |  |
-| ChatGPT | P3 |  |  |  |  |  |  |  |
-| DeepSeek | P0 | 4 | 5 | 3 | 5 | 2 |  |  |
-| DeepSeek | P1 |  |  |  |  |  |  |  |
-| DeepSeek | P2 |  |  |  |  |  |  |  |
-| DeepSeek | P3 |  |  |  |  |  |  |  |
-| Mistral | P0 | 4 | 5 | 3 | 5 | 2 |  |  |
-| Mistral | P1 |  |  |  |  |  |  |  |
-| Mistral | P2 |  |  |  |  |  |  |  |
-| Mistral | P3 |  |  |  |  |  |  |  |
+| Claude Sonnet 5.5 | P0 | 5 | 5 | 4 | 5 | 3 | 4.4 |  |
+| Claude Sonnet 5.5 | P1 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
+| Claude Sonnet 5.5 | P2 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Claude Sonnet 5.5 | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Gemini Hydrogen | P0 | 5 | 5 | 2 | 5 | 2 | 3.8 |  |
+| Gemini Hydrogen | P1 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
+| Gemini Hydrogen | P2 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Gemini Hydrogen | P3 | 5 | 5 | 5 | 5 | 4 | 4.8 |  |
+| ChatGPT | P0 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
+| ChatGPT | P1 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| ChatGPT | P2 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| ChatGPT | P3 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| DeepSeek | P0 | 4 | 5 | 3 | 5 | 2 | 3.8 |  |
+| DeepSeek | P1 | 1 | 2 | 4 | 1 | 1 | 1.8 | File is cut off mid-JavaScript; calculator does not run |
+| DeepSeek | P2 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| DeepSeek | P3 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| Mistral | P0 | 4 | 5 | 3 | 5 | 2 | 3.8 |  |
+| Mistral | P1 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
+| Mistral | P2 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
+| Mistral | P3 | 5 | 5 | 5 | 5 | 3 | 4.6 |  |
 
 ---
 
@@ -72,32 +72,32 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| ChatGPT | /5 | /5 | /5 | /5 |  |  |  |
-| Gemini Nano Banana 3 | /5 | /5 | /5 | /5 |  |  |  |
-| Ideogram 4.5 | /5 | /5 | /5 | /5 |  |  |  |
-| Leonardo AI | /5 | /5 | /5 | /5 |  |  |  |
+| ChatGPT | 5.0/5 | 5.0/5 | 4.4/5 | /5 |  |  |  |
+| Gemini Nano Banana 3 | 3.6/5 | 4.2/5 | 4.8/5 | 4.4/5 |  |  |  |
+| Ideogram 4.5 | 2.6/5 | /5 | /5 | /5 |  |  |  |
+| Leonardo AI | 4.2/5 | 4.6/5 | 4.0/5 | 4.6/5 |  |  |  |
 | _TBD_ | /5 | /5 | /5 | /5 |  |  |  |
 
 ### Detailed scores
 
 | Model | Prompt | C1 | C2 | C3 | C4 | C5 | Avg | Notes |
 |---|---|---|---|---|---|---|---|---|
-| ChatGPT | P0 |  |  |  |  |  |  |  |
-| ChatGPT | P1 |  |  |  |  |  |  |  |
-| ChatGPT | P2 |  |  |  |  |  |  |  |
+| ChatGPT | P0 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| ChatGPT | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| ChatGPT | P2 | 5 | 5 | 4 | 4 | 4 | 4.4 |  |
 | ChatGPT | P3 |  |  |  |  |  |  |  |
-| Gemini Nano Banana 3 | P0 |  |  |  |  |  |  |  |
-| Gemini Nano Banana 3 | P1 |  |  |  |  |  |  |  |
-| Gemini Nano Banana 3 | P2 |  |  |  |  |  |  |  |
-| Gemini Nano Banana 3 | P3 |  |  |  |  |  |  |  |
-| Ideogram 4.5 | P0 |  |  |  |  |  |  |  |
+| Gemini Nano Banana 3 | P0 | 5 | 5 | 1 | 5 | 2 | 3.6 |  |
+| Gemini Nano Banana 3 | P1 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
+| Gemini Nano Banana 3 | P2 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
+| Gemini Nano Banana 3 | P3 | 5 | 5 | 3 | 5 | 4 | 4.4 |  |
+| Ideogram 4.5 | P0 | 4 | 3 | 1 | 3 | 2 | 2.6 |  |
 | Ideogram 4.5 | P1 |  |  |  |  |  |  |  |
 | Ideogram 4.5 | P2 |  |  |  |  |  |  |  |
 | Ideogram 4.5 | P3 |  |  |  |  |  |  |  |
-| Leonardo AI | P0 |  |  |  |  |  |  |  |
-| Leonardo AI | P1 |  |  |  |  |  |  |  |
-| Leonardo AI | P2 |  |  |  |  |  |  |  |
-| Leonardo AI | P3 |  |  |  |  |  |  |  |
+| Leonardo AI | P0 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
+| Leonardo AI | P1 | 5 | 3 | 5 | 5 | 5 | 4.6 | Square output; prompt asked for 3:4 |
+| Leonardo AI | P2 | 5 | 3 | 4 | 4 | 4 | 4.0 | Square output; prompt asked for 16:9 |
+| Leonardo AI | P3 | 5 | 3 | 5 | 5 | 5 | 4.6 | Square output; prompt asked for 3:4 |
 | _TBD_ | P0 |  |  |  |  |  |  |  |
 | _TBD_ | P1 |  |  |  |  |  |  |  |
 | _TBD_ | P2 |  |  |  |  |  |  |  |
@@ -111,36 +111,36 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | /5 | /5 | /5 | /5 |  |  |  |
-| Gemini Helium | /5 | /5 | /5 | /5 |  |  |  |
-| ChatGPT | /5 | /5 | /5 | /5 |  |  |  |
-| DeepSeek | /5 | /5 | /5 | /5 |  |  |  |
-| Mistral | /5 | /5 | /5 | /5 |  |  |  |
+| Claude Sonnet 5.5 | 4.6/5 | 4.2/5 | 4.8/5 | 4.8/5 |  |  |  |
+| Gemini Helium | 4.4/5 | 3.8/5 | 4.4/5 | 4.6/5 |  |  |  |
+| ChatGPT | 4.6/5 | /5 | 4/5 | /5 |  |  |  |
+| DeepSeek | 3.2/5 | 3.2/5 | 4.0/5 | 4.0/5 |  |  |  |
+| Mistral | 2.2/5 | 2.8/5 | /5 | 2.8/5 |  |  |  |
 
 ### Detailed scores
 
 | Model | Prompt | C1 | C2 | C3 | C4 | C5 | Avg | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | P0 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P1 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P2 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P3 |  |  |  |  |  |  |  |
-| Gemini Helium | P0 |  |  |  |  |  |  |  |
-| Gemini Helium | P1 |  |  |  |  |  |  |  |
-| Gemini Helium | P2 |  |  |  |  |  |  |  |
-| Gemini Helium | P3 |  |  |  |  |  |  |  |
-| ChatGPT | P0 |  |  |  |  |  |  |  |
-| ChatGPT | P1 |  |  |  |  |  |  |  |
+| Claude Sonnet 5.5 | P0 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| Claude Sonnet 5.5 | P1 | 4 | 5 | 3 | 5 | 4 | 4.2 |  |
+| Claude Sonnet 5.5 | P2 | 5 | 5 | 5 | 5 | 4 | 4.8 |  |
+| Claude Sonnet 5.5 | P3 | 5 | 5 | 5 | 5 | 4 | 4.8 |  |
+| Gemini Helium | P0 | 5 | 5 | 3 | 5 | 4 | 4.4 |  |
+| Gemini Helium | P1 | 3 | 5 | 3 | 5 | 3 | 3.8 |  |
+| Gemini Helium | P2 | 5 | 5 | 4 | 5 | 3 | 4.4 |  |
+| Gemini Helium | P3 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| ChatGPT | P0 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| ChatGPT | P1 | 4 | 5 | 3 | 5 | 4 |  |  |
 | ChatGPT | P2 |  |  |  |  |  |  |  |
 | ChatGPT | P3 |  |  |  |  |  |  |  |
-| DeepSeek | P0 |  |  |  |  |  |  |  |
-| DeepSeek | P1 |  |  |  |  |  |  |  |
-| DeepSeek | P2 |  |  |  |  |  |  |  |
-| DeepSeek | P3 |  |  |  |  |  |  |  |
-| Mistral | P0 |  |  |  |  |  |  |  |
-| Mistral | P1 |  |  |  |  |  |  |  |
+| DeepSeek | P0 | 4 | 5 | 1 | 4 | 2 | 3.2 |  |
+| DeepSeek | P1 | 3 | 4 | 2 | 5 | 2 | 3.2 |  |
+| DeepSeek | P2 | 5 | 5 | 3 | 5 | 2 | 4.0 |  |
+| DeepSeek | P3 | 5 | 5 | 3 | 5 | 2 | 4.0 |  |
+| Mistral | P0 | 3 | 3 | 1 | 3 | 1 | 2.2 |  |
+| Mistral | P1 | 2 | 4 | 2 | 5 | 1 | 2.8 |  |
 | Mistral | P2 |  |  |  |  |  |  |  |
-| Mistral | P3 |  |  |  |  |  |  |  |
+| Mistral | P3 | 4 | 4 | 2 | 3 | 1 | 2.8 |  |
 
 ---
 
@@ -150,33 +150,33 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | /5 | /5 | /5 | /5 |  |  |  |
-| Gemini Helium | /5 | /5 | /5 | /5 |  |  |  |
+| Claude Sonnet 5.5 | 5.0/5 | 5.0/5 | 5.0/5 | 5.0/5 |  |  |  |
+| Gemini Helium | 5.0/5 | 5.0/5 | 4.8/5 | 5.0/5 |  |  |  |
 | ChatGPT | /5 | /5 | /5 | /5 |  |  |  |
-| DeepSeek | /5 | /5 | /5 | /5 |  |  |  |
-| Mistral | /5 | /5 | /5 | /5 |  |  |  |
+| DeepSeek | 2.8/5 | 4.8/5 | 4.6/5 | 4.6/5 |  |  |  |
+| Mistral | 4.0/5 | 4.4/5 | 4.0/5 | 4.6/5 |  |  |  |
 
 ### Detailed scores
 
 | Model | Prompt | C1 | C2 | C3 | C4 | C5 | Avg | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | P0 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P1 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P2 |  |  |  |  |  |  |  |
-| Claude Sonnet 5.5 | P3 |  |  |  |  |  |  |  |
-| Gemini Helium | P0 |  |  |  |  |  |  |  |
-| Gemini Helium | P1 |  |  |  |  |  |  |  |
-| Gemini Helium | P2 |  |  |  |  |  |  |  |
-| Gemini Helium | P3 |  |  |  |  |  |  |  |
+| Claude Sonnet 5.5 | P0 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Claude Sonnet 5.5 | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Claude Sonnet 5.5 | P2 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Claude Sonnet 5.5 | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Gemini Helium | P0 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Gemini Helium | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
+| Gemini Helium | P2 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
+| Gemini Helium | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
 | ChatGPT | P0 |  |  |  |  |  |  |  |
 | ChatGPT | P1 |  |  |  |  |  |  |  |
 | ChatGPT | P2 |  |  |  |  |  |  |  |
 | ChatGPT | P3 |  |  |  |  |  |  |  |
-| DeepSeek | P0 |  |  |  |  |  |  |  |
-| DeepSeek | P1 |  |  |  |  |  |  |  |
-| DeepSeek | P2 |  |  |  |  |  |  |  |
-| DeepSeek | P3 |  |  |  |  |  |  |  |
-| Mistral | P0 |  |  |  |  |  |  |  |
-| Mistral | P1 |  |  |  |  |  |  |  |
-| Mistral | P2 |  |  |  |  |  |  |  |
-| Mistral | P3 |  |  |  |  |  |  |  |
+| DeepSeek | P0 | 2 | 1 | 5 | 3 | 3 | 2.8 | File ends at the "Master Timeline" heading; the 4-week plan is missing |
+| DeepSeek | P1 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
+| DeepSeek | P2 | 5 | 5 | 3 | 5 | 5 | 4.6 |  |
+| DeepSeek | P3 | 5 | 5 | 3 | 5 | 5 | 4.6 |  |
+| Mistral | P0 | 4 | 5 | 3 | 5 | 3 | 4.0 |  |
+| Mistral | P1 | 5 | 5 | 4 | 3 | 5 | 4.4 | Run-of-show table breaks at the demo math; badges printed before final headcount |
+| Mistral | P2 | 5 | 3 | 2 | 5 | 5 | 4.0 | Weekly tasks are not checkboxes and have no day windows |
+| Mistral | P3 | 5 | 5 | 3 | 5 | 5 | 4.6 |  |

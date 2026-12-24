@@ -56,7 +56,7 @@ Each output gets an overall score out of 5, plus 1–5 points on five criteria:
 4. Errors
 5. Fixes needed before use
 
-All scores and notes are in [scoring.md](scoring.md). How they compare with public benchmarks is in [benchmark.md](benchmark.md).
+All scores and notes are in [scoring.md](scoring.md). How they compare with public benchmarks is in [benchmark.md](benchmark.md). Prices, free limits and answer times are in [cost.md](cost.md). My overall conclusion is in [CONCLUSION.md](CONCLUSION.md).
 
 ## Repository structure
 
@@ -71,7 +71,9 @@ model-comparison/
 ├── product/     same layout
 ├── project/     same layout
 ├── scoring.md
-└── benchmark.md
+├── benchmark.md
+├── cost.md
+└── CONCLUSION.md
 ```
 
 To try a coding output, download its HTML file and open it in a browser.
@@ -80,7 +82,8 @@ To try a coding output, download its HTML file and open it in a browser.
 
 - Gemini wrote the P1–P3 prompts and was also one of the tested models, which may give it an advantage.
 - Model names were visible during scoring, so it was not a blind review.
-- Each prompt was run once per model, and most models were used on their free tier.
+- Each prompt was run once per model.
+- The plans were not equal: Claude was on the paid Pro plan and Gemini on a student AI Plus plan, while the other models were on free tiers.
 - Microsoft Designer has a text limit and cut the long visual prompts, so its P1–P3 results are not fully comparable.
 
 ## License

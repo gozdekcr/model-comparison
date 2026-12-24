@@ -35,13 +35,13 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 ### Summary
 
-| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
+| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at / my opinion |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 4/5 | 5/5 | 5/5 | 5/5 |  |  |  |
-| Gemini Hydrogen | 3/5 | 5/5 | 5/5 | 4/5 |  |  |  |
-| ChatGPT | 4/5 | 4/5 | 5/5 | 5/5 |  |  |  |
-| DeepSeek | 3/5 | 1/5 | 5/5 | 4/5 |  |  |  |
-| Mistral | 2/5 | 4/5 | 4/5 | 4/5 |  |  |  |
+| Claude Sonnet 5.5 | 4/5 | 5/5 | 5/5 | 5/5 | Pro $20/month | 22 s | Understanding the task; detailed, almost complete answers |
+| Gemini Hydrogen | 3/5 | 5/5 | 5/5 | 4/5 | AI Plus $4.99/month | 91 s (Helium) | Strong in Coding and Project, weaker with short prompts (P0) |
+| ChatGPT | 4/5 | 4/5 | 5/5 | 5/5 | Free with limits | 30 s | Good quality, but behind Claude |
+| DeepSeek | 3/5 | 1/5 | 5/5 | 4/5 | Free | 29 s | Sometimes OK, but I did not like its output overall |
+| Mistral | 2/5 | 4/5 | 4/5 | 4/5 | Free with limits; Pro $14.99/month | about 130 s | Low-quality output, I did not like it |
 
 ### Detailed scores
 
@@ -74,14 +74,14 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 ### Summary
 
-| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
+| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at / my opinion |
 |---|---|---|---|---|---|---|---|
-| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 |  |  |  |
-| Gemini Nano Banana 3 | 3/5 | 3/5 | 4/5 | 3/5 |  |  |  |
-| Ideogram 4.5 | 1/5 | N/A | N/A | N/A |  |  |  |
-| Leonardo AI | 4/5 | 5/5 | 4/5 | 4/5 |  |  |  |
-| Krea 3 | 2/5 | 3/5 | 3/5 | 3/5 |  |  |  |
-| Microsoft Designer | 4/5 | 2/5 | 3/5 | 3/5 |  |  |  |
+| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 | Free with limits | not measured | Image generation, my favourite |
+| Gemini Nano Banana 3 | 3/5 | 3/5 | 4/5 | 3/5 | Free with limits; AI Plus $4.99/month | not measured | I liked its images less than ChatGPT's |
+| Ideogram 4.5 | 1/5 | N/A | N/A | N/A | Free credits, ran out | not measured | Only one image because of the limit; I did not like it much |
+| Leonardo AI | 4/5 | 5/5 | 4/5 | 4/5 | Free, 150 tokens/day | not measured | High-quality images, almost as good as ChatGPT |
+| Krea 3 | 2/5 | 3/5 | 3/5 | 3/5 | Free, 100 units/day | not measured | Average image generation |
+| Microsoft Designer | 4/5 | 2/5 | 3/5 | 3/5 | Free, about 15 credits/month | not measured | Good images, but it cuts long prompts |
 
 ### Detailed scores
 
@@ -118,13 +118,13 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 ### Summary
 
-| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
+| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at / my opinion |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 5/5 | 4/5 | 5/5 | 5/5 |  |  |  |
-| Gemini Helium | 3/5 | 3/5 | 4/5 | 4/5 |  |  |  |
-| ChatGPT | 4/5 | 4/5 | 4/5 | 5/5 |  |  |  |
-| DeepSeek | 1/5 | 2/5 | 3/5 | 3/5 |  |  |  |
-| Mistral | 1/5 | 2/5 | 3/5 | 2/5 |  |  |  |
+| Claude Sonnet 5.5 | 5/5 | 4/5 | 5/5 | 5/5 | Pro $20/month | not measured | Understanding the task; detailed, almost complete answers |
+| Gemini Helium | 3/5 | 3/5 | 4/5 | 4/5 | AI Plus $4.99/month | not measured | Strong in Coding and Project, weaker with short prompts (P0) |
+| ChatGPT | 4/5 | 4/5 | 4/5 | 5/5 | Free with limits | not measured | Good quality, but behind Claude |
+| DeepSeek | 1/5 | 2/5 | 3/5 | 3/5 | Free | not measured | Sometimes OK, but I did not like its output overall |
+| Mistral | 1/5 | 2/5 | 3/5 | 2/5 | Free with limits; Pro $14.99/month | not measured | Low-quality output, I did not like it |
 
 ### Detailed scores
 
@@ -157,13 +157,13 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 ### Summary
 
-| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
+| Model | P0 | P1 | P2 | P3 | Cost | Time | Best at / my opinion |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 5/5 | 5/5 | 5/5 | 5/5 |  |  |  |
-| Gemini Helium | 4/5 | 5/5 | 4/5 | 5/5 |  |  |  |
-| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 |  |  |  |
-| DeepSeek | 2/5 | 5/5 | 4/5 | 4/5 |  |  |  |
-| Mistral | 3/5 | 4/5 | 2/5 | 3/5 |  |  |  |
+| Claude Sonnet 5.5 | 5/5 | 5/5 | 5/5 | 5/5 | Pro $20/month | not measured | Understanding the task; detailed, almost complete answers |
+| Gemini Helium | 4/5 | 5/5 | 4/5 | 5/5 | AI Plus $4.99/month | not measured | Strong in Coding and Project, weaker with short prompts (P0) |
+| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 | Free with limits | not measured | Good quality, but behind Claude |
+| DeepSeek | 2/5 | 5/5 | 4/5 | 4/5 | Free | not measured | Sometimes OK, but I did not like its output overall |
+| Mistral | 3/5 | 4/5 | 2/5 | 3/5 | Free with limits; Pro $14.99/month | not measured | Low-quality output, I did not like it |
 
 ### Detailed scores
 

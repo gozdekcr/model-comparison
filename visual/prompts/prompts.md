@@ -11,10 +11,15 @@ Generate an illustration of a girl walking on a snowy street in front of the Gal
 
 | Folder     | Model                         | Setting                     |
 |------------|-------------------------------|-----------------------------|
-| `ideogram` | Ideogram 4.5                  | —                           |
 | `chatgpt`  | ChatGPT                       | Free tier                   |
 | `gemini`   | Gemini Nano Banana 3          | —                           |
 | `leonardo` | Leonardo AI                   | Auto Image, Dynamic style, free tier |
+| `krea`     | Krea 3                        | Free tier                   |
+| `microsoft-designer` | Microsoft Designer  | Free account, underlying model not shown |
+
+There is also one extra image from Ideogram 4.5 (`ideogram`, P0 only). My free credits ran out, so it is not part of the five models.
+
+> Note: Microsoft Designer has a text limit, so it did not read the long prompts to the end. P1 seems to stop after 1,000 characters, right after `reading exactly "gal`, and the sign in the image says "gal". P2 is also longer than 1,000 characters. In both images the white cat, which comes later in the prompt, is missing. Only P0 fits completely.
 
 > Note: Leonardo AI's "Auto" mode picks the underlying model itself. The exported file name for P0 starts with `gpt-image-2.5`, so that image was likely generated with GPT Image 2.5.
 

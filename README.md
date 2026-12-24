@@ -2,7 +2,7 @@
 
 The same task, written as a prompt in four different ways and given to different AI models. The goal is to see how much the **prompt** changes the result, how much the **model** does, and which model is good at what.
 
-**4 topics × 4 prompts × 5 models = 80 outputs** (64 collected so far)
+**4 topics × 4 prompts × 5 models = 80 outputs**
 
 ## Example: same prompt, two models
 
@@ -40,13 +40,15 @@ P1–P3 were written by Gemini. What I asked Gemini and the prompt it returned a
 |---|---|
 | Claude Sonnet 5.5 (Medium) | ChatGPT (free tier) |
 | Gemini Hydrogen (High) for Coding, Gemini Helium (High) for Product and Project | Gemini Nano Banana 3 |
-| ChatGPT (free tier) | Ideogram 4.5 |
+| ChatGPT (free tier) | Krea 3 (free tier) |
 | DeepSeek (free tier) | Leonardo AI (free tier) |
-| Mistral (free tier) | Fifth model to be added |
+| Mistral (free tier) | Microsoft Designer (free account) |
+
+Visual also has one extra image from Ideogram 4.5 (P0 only). It is not part of the five models.
 
 ## Scoring
 
-Each output gets 1–5 points on five criteria, and its score is the average:
+Each output gets an overall score out of 5, plus 1–5 points on five criteria:
 
 1. Works or is usable as delivered
 2. Follows the request
@@ -79,7 +81,7 @@ To try a coding output, download its HTML file and open it in a browser.
 - Gemini wrote the P1–P3 prompts and was also one of the tested models, which may give it an advantage.
 - Model names were visible during scoring, so it was not a blind review.
 - Each prompt was run once per model, and most models were used on their free tier.
-- Some outputs are still missing because of free usage limits.
+- Microsoft Designer has a text limit and cut the long visual prompts, so its P1–P3 results are not fully comparable.
 
 ## License
 

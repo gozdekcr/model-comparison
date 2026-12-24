@@ -22,7 +22,9 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 ## Method
 
 - Scale: 1 (poor) – 5 (excellent)
-- Per-output score = average of C1–C5
+- Summary tables: my overall opinion of each output, as a whole number
+- Detailed tables: a score for each criterion; Avg = average of C1–C5
+- The two can differ, because my overall opinion is not calculated from the criteria
 - Blind review: No (model names were visible while scoring)
 
 **Small blind test:** I ranked the four Product P3 outputs again without seeing the model names. Claude was still first. Mistral moved from last to second, and Gemini dropped from second to the bottom two. This suggests that knowing the model names affected some of my scores. I had read the outputs before and tested only one prompt, so this is a hint, not proof. The scores below were not changed.
@@ -35,11 +37,11 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 4.4/5 | 4.8/5 | 5.0/5 | 5.0/5 |  |  |  |
-| Gemini Hydrogen | 3.8/5 | 4.8/5 | 5.0/5 | 4.8/5 |  |  |  |
-| ChatGPT | 4.2/5 | 4.6/5 | 5.0/5 | 4.6/5 |  |  |  |
-| DeepSeek | 3.8/5 | 1.8/5 | 5.0/5 | 4.6/5 |  |  |  |
-| Mistral | 3.8/5 | 4.2/5 | 4.2/5 | 4.6/5 |  |  |  |
+| Claude Sonnet 5.5 | 4/5 | 5/5 | 5/5 | 5/5 |  |  |  |
+| Gemini Hydrogen | 3/5 | 5/5 | 5/5 | 4/5 |  |  |  |
+| ChatGPT | 4/5 | 4/5 | 5/5 | 5/5 |  |  |  |
+| DeepSeek | 3/5 | 1/5 | 5/5 | 4/5 |  |  |  |
+| Mistral | 2/5 | 4/5 | 4/5 | 4/5 |  |  |  |
 
 ### Detailed scores
 
@@ -74,11 +76,12 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| ChatGPT | 5.0/5 | 5.0/5 | 4.4/5 | /5 |  |  |  |
-| Gemini Nano Banana 3 | 3.6/5 | 4.2/5 | 4.8/5 | 4.4/5 |  |  |  |
-| Ideogram 4.5 | 2.6/5 | /5 | /5 | /5 |  |  |  |
-| Leonardo AI | 4.2/5 | 4.6/5 | 4.0/5 | 4.6/5 |  |  |  |
-| _TBD_ | /5 | /5 | /5 | /5 |  |  |  |
+| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 |  |  |  |
+| Gemini Nano Banana 3 | 3/5 | 3/5 | 4/5 | 3/5 |  |  |  |
+| Ideogram 4.5 | 1/5 | N/A | N/A | N/A |  |  |  |
+| Leonardo AI | 4/5 | 5/5 | 4/5 | 4/5 |  |  |  |
+| Krea 3 | 2/5 | 3/5 | 3/5 | 3/5 |  |  |  |
+| Microsoft Designer | 4/5 | 2/5 | 3/5 | 3/5 |  |  |  |
 
 ### Detailed scores
 
@@ -87,23 +90,27 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 | ChatGPT | P0 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
 | ChatGPT | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
 | ChatGPT | P2 | 5 | 5 | 4 | 4 | 4 | 4.4 |  |
-| ChatGPT | P3 |  |  |  |  |  |  |  |
+| ChatGPT | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
 | Gemini Nano Banana 3 | P0 | 5 | 5 | 1 | 5 | 2 | 3.6 |  |
 | Gemini Nano Banana 3 | P1 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
 | Gemini Nano Banana 3 | P2 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
 | Gemini Nano Banana 3 | P3 | 5 | 5 | 3 | 5 | 4 | 4.4 |  |
 | Ideogram 4.5 | P0 | 4 | 3 | 1 | 3 | 2 | 2.6 |  |
-| Ideogram 4.5 | P1 |  |  |  |  |  |  |  |
-| Ideogram 4.5 | P2 |  |  |  |  |  |  |  |
-| Ideogram 4.5 | P3 |  |  |  |  |  |  |  |
+| Ideogram 4.5 | P1 | N/A | N/A | N/A | N/A | N/A | N/A | No free generations left |
+| Ideogram 4.5 | P2 | N/A | N/A | N/A | N/A | N/A | N/A | No free generations left |
+| Ideogram 4.5 | P3 | N/A | N/A | N/A | N/A | N/A | N/A | No free generations left |
 | Leonardo AI | P0 | 5 | 5 | 3 | 5 | 3 | 4.2 |  |
 | Leonardo AI | P1 | 5 | 3 | 5 | 5 | 5 | 4.6 | Square output; prompt asked for 3:4 |
 | Leonardo AI | P2 | 5 | 3 | 4 | 4 | 4 | 4.0 | Square output; prompt asked for 16:9 |
 | Leonardo AI | P3 | 5 | 3 | 5 | 5 | 5 | 4.6 | Square output; prompt asked for 3:4 |
-| _TBD_ | P0 |  |  |  |  |  |  |  |
-| _TBD_ | P1 |  |  |  |  |  |  |  |
-| _TBD_ | P2 |  |  |  |  |  |  |  |
-| _TBD_ | P3 |  |  |  |  |  |  |  |
+| Krea 3 | P0 | 2 | 3 | 2 | 5 | 2 | 2.8 |  |
+| Krea 3 | P1 | 3 | 5 | 3 | 5 | 3 | 3.8 |  |
+| Krea 3 | P2 | 3 | 5 | 3 | 5 | 3 | 3.8 |  |
+| Krea 3 | P3 | 3 | 5 | 3 | 5 | 3 | 3.8 |  |
+| Microsoft Designer | P0 | 5 | 4 | 4 | 4 | 4 | 4.2 |  |
+| Microsoft Designer | P1 | 3 | 2 | 4 | 2 | 3 | 2.8 | Prompt was cut by the tool's text limit |
+| Microsoft Designer | P2 | 3 | 3 | 4 | 2 | 3 | 3.0 | Prompt was cut by the tool's text limit |
+| Microsoft Designer | P3 | 3 | 3 | 4 | 2 | 3 | 3.0 | Prompt was cut by the tool's text limit |
 
 ---
 
@@ -113,11 +120,11 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 4.6/5 | 4.2/5 | 4.8/5 | 4.8/5 |  |  |  |
-| Gemini Helium | 4.4/5 | 3.8/5 | 4.4/5 | 4.6/5 |  |  |  |
-| ChatGPT | 4.6/5 | /5 | 4/5 | /5 |  |  |  |
-| DeepSeek | 3.2/5 | 3.2/5 | 4.0/5 | 4.0/5 |  |  |  |
-| Mistral | 2.2/5 | 2.8/5 | /5 | 2.8/5 |  |  |  |
+| Claude Sonnet 5.5 | 5/5 | 4/5 | 5/5 | 5/5 |  |  |  |
+| Gemini Helium | 3/5 | 3/5 | 4/5 | 4/5 |  |  |  |
+| ChatGPT | 4/5 | 4/5 | 4/5 | 5/5 |  |  |  |
+| DeepSeek | 1/5 | 2/5 | 3/5 | 3/5 |  |  |  |
+| Mistral | 1/5 | 2/5 | 3/5 | 2/5 |  |  |  |
 
 ### Detailed scores
 
@@ -132,16 +139,16 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 | Gemini Helium | P2 | 5 | 5 | 4 | 5 | 3 | 4.4 |  |
 | Gemini Helium | P3 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
 | ChatGPT | P0 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
-| ChatGPT | P1 | 4 | 5 | 3 | 5 | 4 |  |  |
-| ChatGPT | P2 |  |  |  |  |  |  |  |
-| ChatGPT | P3 |  |  |  |  |  |  |  |
+| ChatGPT | P1 | 4 | 5 | 3 | 5 | 4 | 4.2 |  |
+| ChatGPT | P2 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
+| ChatGPT | P3 | 5 | 5 | 4 | 5 | 4 | 4.6 |  |
 | DeepSeek | P0 | 4 | 5 | 1 | 4 | 2 | 3.2 |  |
 | DeepSeek | P1 | 3 | 4 | 2 | 5 | 2 | 3.2 |  |
 | DeepSeek | P2 | 5 | 5 | 3 | 5 | 2 | 4.0 |  |
 | DeepSeek | P3 | 5 | 5 | 3 | 5 | 2 | 4.0 |  |
 | Mistral | P0 | 3 | 3 | 1 | 3 | 1 | 2.2 |  |
 | Mistral | P1 | 2 | 4 | 2 | 5 | 1 | 2.8 |  |
-| Mistral | P2 |  |  |  |  |  |  |  |
+| Mistral | P2 | 3 | 4 | 2 | 4 | 1 | 2.8 |  |
 | Mistral | P3 | 4 | 4 | 2 | 3 | 1 | 2.8 |  |
 
 ---
@@ -152,11 +159,11 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 
 | Model | P0 | P1 | P2 | P3 | Cost | Time | Best at |
 |---|---|---|---|---|---|---|---|
-| Claude Sonnet 5.5 | 5.0/5 | 5.0/5 | 5.0/5 | 5.0/5 |  |  |  |
-| Gemini Helium | 5.0/5 | 5.0/5 | 4.8/5 | 5.0/5 |  |  |  |
-| ChatGPT | /5 | /5 | /5 | /5 |  |  |  |
-| DeepSeek | 2.8/5 | 4.8/5 | 4.6/5 | 4.6/5 |  |  |  |
-| Mistral | 4.0/5 | 4.4/5 | 4.0/5 | 4.6/5 |  |  |  |
+| Claude Sonnet 5.5 | 5/5 | 5/5 | 5/5 | 5/5 |  |  |  |
+| Gemini Helium | 4/5 | 5/5 | 4/5 | 5/5 |  |  |  |
+| ChatGPT | 5/5 | 5/5 | 4/5 | 5/5 |  |  |  |
+| DeepSeek | 2/5 | 5/5 | 4/5 | 4/5 |  |  |  |
+| Mistral | 3/5 | 4/5 | 2/5 | 3/5 |  |  |  |
 
 ### Detailed scores
 
@@ -170,10 +177,10 @@ All outputs are scored on the same 1–5 scale using criteria defined **before**
 | Gemini Helium | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
 | Gemini Helium | P2 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
 | Gemini Helium | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 |  |
-| ChatGPT | P0 |  |  |  |  |  |  |  |
-| ChatGPT | P1 |  |  |  |  |  |  |  |
-| ChatGPT | P2 |  |  |  |  |  |  |  |
-| ChatGPT | P3 |  |  |  |  |  |  |  |
+| ChatGPT | P0 | 5 | 5 | 5 | 5 | 5 | 5.0 | File limit reached; output pasted from chat |
+| ChatGPT | P1 | 5 | 5 | 5 | 5 | 5 | 5.0 | File limit reached; output pasted from chat |
+| ChatGPT | P2 | 5 | 5 | 4 | 5 | 5 | 4.8 | File limit reached; output pasted from chat |
+| ChatGPT | P3 | 5 | 5 | 5 | 5 | 5 | 5.0 | File limit reached; output pasted from chat |
 | DeepSeek | P0 | 2 | 1 | 5 | 3 | 3 | 2.8 | File ends at the "Master Timeline" heading; the 4-week plan is missing |
 | DeepSeek | P1 | 5 | 5 | 4 | 5 | 5 | 4.8 |  |
 | DeepSeek | P2 | 5 | 5 | 3 | 5 | 5 | 4.6 |  |

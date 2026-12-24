@@ -36,7 +36,7 @@ Sources: [Arena WebDev](https://arena.ai/leaderboard/code/webdev), [BenchLeader 
 | GPT Image 2.5 Sunburst (max) | 3 | 1227 | Leonardo AI (Auto)* | 4.35 |
 | Nano Banana 3 | 5 | 1213 | Gemini Nano Banana 3 | 4.25 |
 | Ideogram 4.5 (High) | 51 | 1017 | Ideogram 4.5 | 2.6 (P0 only) |
-| ChatGPT free tier | not listed by that name | | ChatGPT (free tier) | 4.8 (P0–P2) |
+| ChatGPT free tier | not listed by that name | | ChatGPT (free tier) | 4.85 |
 
 \* Leonardo is not on the leaderboard. Its exported file names start with `gpt-image-2.5-sunburst`, so it probably used that model.
 
@@ -53,7 +53,7 @@ Source: [Artificial Analysis text to image leaderboard](https://artificialanalys
 
 | Model on the leaderboard | Elo | My model | My product average | My project average |
 |---|---|---|---|---|
-| Mistral 5 Flash (Max) | 1673 | Mistral (free tier) | 2.6 (3 outputs) | 4.25 |
+| Mistral 5 Flash (Max) | 1673 | Mistral (free tier) | 2.65 | 4.25 |
 | Gemini Helium (High) | 1653 | Gemini Helium (High) | 4.3 | 4.95 |
 | DeepSeek V4.1 Flash 1214 (High) | 1621 | DeepSeek (free tier) | 3.6 | 4.2 |
 | Claude Sonnet 5.5 (Medium) | 1433 | Claude Sonnet 5.5 (Medium) | 4.6 | 5.0 |
